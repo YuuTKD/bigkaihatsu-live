@@ -665,16 +665,34 @@ function ptMark(p,i,cx,cy){var c=PK[p.k]?PK[p.k].c:'#999',t=p.ty,r=12,sh;
  else if(t==='SI')sh='<rect x="'+(cx-r*.9)+'" y="'+(cy-r*.9)+'" width="'+(r*1.8)+'" height="'+(r*1.8)+'" rx="2"';
  else sh='<circle cx="'+cx+'" cy="'+cy+'" r="'+r+'"';
  return '<g>'+sh+' fill="'+c+'" stroke="#fff" stroke-width="1.5"/><text x="'+cx+'" y="'+(cy+4.5)+'" text-anchor="middle" font-size="13" font-weight="700" font-family="Barlow Semi Condensed,sans-serif" fill="#fff">'+(i+1)+'</text></g>'}
+function batterSvg(bx,bd){
+ // 右打者を基準に描く（体はホームの方＝左向き、バットは後ろ肩の上）。左打者は左右反転
+ var f='<g transform="translate('+bx+',0) scale('+bd+',1)">';
+ f+='<ellipse cx="2" cy="244" rx="26" ry="4" fill="#000" opacity=".5"/>';                                  // 影
+ f+='<path d="M8,148 L24,186" stroke="#3b3b3b" stroke-width="19" stroke-linecap="round"/><path d="M24,186 L28,234" stroke="#3b3b3b" stroke-width="12" stroke-linecap="round"/><path d="M24,206 L28,226" stroke="#8a8a8a" stroke-width="12" stroke-linecap="round" opacity=".35"/>'; // 後ろ脚（ももとすね）
+ f+='<path d="M-2,148 L-20,184" stroke="#444" stroke-width="19" stroke-linecap="round"/><path d="M-20,184 L-24,234" stroke="#444" stroke-width="12" stroke-linecap="round"/><path d="M-20,206 L-24,226" stroke="#8a8a8a" stroke-width="12" stroke-linecap="round" opacity=".35"/>'; // 前脚
+ f+='<path d="M-24,243 h-13 a4,4 0 0 1 -1,-8 l9,-3 h8 Z" fill="#6b6b6b"/><path d="M28,243 h-13 a4,4 0 0 1 -1,-8 l9,-3 h8 Z" fill="#6b6b6b"/>'; // スパイク
+ f+='<path d="M-9,142 L15,142 L16,160 L-12,160 Z" fill="#3a3a3a"/>';                                          // 腰・ベルト
+ f+='<rect x="-9" y="144" width="25" height="4" fill="#7a7a7a" opacity=".6"/>';
+ f+='<path d="M-14,92 Q-18,120 -9,146 L13,146 Q21,120 14,90 Q2,82 -14,92 Z" fill="#555"/>';              // 胴
+ f+='<path d="M-3,88 Q0,84 6,88 L5,96 Z" fill="#5c5c5c"/>';
+ f+='<path d="M-6,80 L4,80 L5,90 L-6,90 Z" fill="#5a5a5a"/>';                                                  // 首
+ f+='<path d="M8,76 L25,22" stroke="#9a9a9a" stroke-width="5.5" stroke-linecap="round"/><path d="M8,76 L12,66" stroke="#6a6a6a" stroke-width="7" stroke-linecap="round"/>'; // バット
+ f+='<path d="M6,98 L-6,112 L7,84" stroke="#5f5f5f" stroke-width="9" stroke-linecap="round" stroke-linejoin="round" fill="none"/>';   // 腕
+ f+='<circle cx="8" cy="80" r="5.5" fill="#777"/>';                                                              // グリップの手
+ f+='<ellipse cx="0" cy="70" rx="13" ry="14" fill="#707070"/>';                                             // 頭
+ f+='<path d="M-13,68 Q-12,52 2,53 Q14,54 13,68 Z" fill="#8a8a8a"/><path d="M-13,68 L-26,71 Q-27,64 -14,63 Z" fill="#8a8a8a"/><ellipse cx="4" cy="70" rx="5" ry="6.5" fill="#7d7d7d"/>'; // ヘルメットとつば・耳当て
+ return f+'</g>'}
 function pzoneSvg(pitches,bats,pend,tap){
- var o='',cw=ZG.w/5,ch=ZG.h/5,lf=bats==='左',bx=lf?40:262,bd=lf?-1:1;
- o+='<g fill="#5a5a5a" opacity=".55"><circle cx="'+bx+'" cy="62" r="15"/><path d="M'+(bx-18)+',82 h36 l4,78 l-8,0 l-4,70 h-12 l-4,-55 l-4,55 h-12 l-4,-70 l-8,0 Z"/><path d="M'+(bx-bd*8)+',78 L'+(bx+bd*26)+',18" stroke="#5a5a5a" stroke-width="6" stroke-linecap="round"/></g>';
+ var o='',cw=ZG.w/5,ch=ZG.h/5,lf=bats==='左',bx=lf?30:278,bd=lf?-1:1;
+ o+=batterSvg(bx,bd);
  o+='<text x="'+bx+'" y="262" text-anchor="middle" font-size="12" fill="#8d8d8d" font-weight="700" font-family="Noto Sans JP,sans-serif">'+(lf?'左打者':'右打者')+'</text>';
  for(var r=0;r<5;r++)for(var c=0;c<5;c++){var inz=r>0&&r<4&&c>0&&c<4;o+='<rect x="'+(ZG.x+c*cw+1)+'" y="'+(ZG.y+r*ch+1)+'" width="'+(cw-2)+'" height="'+(ch-2)+'" fill="'+(inz?'#3d3d3d':'#1d1d1d')+'"/>'}
  o+='<rect x="'+(ZG.x+cw)+'" y="'+(ZG.y+ch)+'" width="'+(cw*3)+'" height="'+(ch*3)+'" fill="none" stroke="#9a9a9a" stroke-width="1.5"/>';
  o+='<path d="M'+(ZG.x+ZG.w/2-28)+','+(ZG.y+ZG.h+14)+' h56 l-8,10 h-40 Z" fill="#cfcfcf" opacity=".8"/>';
  (pitches||[]).forEach(function(p,i){var q=pPos(p);if(q)o+=ptMark(p,i,q[0],q[1])});
  if(pend){var q2=pPos({zp:pend}),px=q2[0],py=q2[1];o+='<circle cx="'+px+'" cy="'+py+'" r="13" fill="rgba(227,179,24,.25)" stroke="#e3b318" stroke-width="2.5" stroke-dasharray="4 3"/><circle cx="'+px+'" cy="'+py+'" r="2.5" fill="#e3b318"/>'}
- return '<svg viewBox="0 0 300 270" class="pz'+(tap?' tap':'')+'"'+(tap?' data-act="ztap"':'')+' role="img" aria-label="配球（投手から見た図）">'+o+'</svg>'}
+ return '<svg viewBox="-10 0 330 270" class="pz'+(tap?' tap':'')+'"'+(tap?' data-act="ztap"':'')+' role="img" aria-label="配球（投手から見た図）">'+o+'</svg>'}
 function pitchListHtml(pitches,det){if(!pitches.length)return '';return '<div class="sf-seq" style="justify-content:center">'+pitches.map(function(p,i){return '<i style="border-color:'+PK[p.k].c+'">'+(i+1)+(det&&p.ty&&PT[p.ty]?' '+esc(PT[p.ty].n):'')+' <b style="color:'+PK[p.k].c+'">'+PK[p.k].t+'</b></i>'}).join('')+'</div>'}
 var ICON={
  back:'<svg viewBox="0 0 24 24" fill="none" stroke="#f4f4f1" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 4 7 12l8 8"/></svg>',
@@ -908,14 +926,14 @@ function scorerSheet(g,S){
   html+='</div><div class="row" style="margin-top:8px;justify-content:center"><button class="btn" data-act="zskip">コースは入れない</button></div><p class="hint" style="margin-top:4px;text-align:center">次の球種を押しても、コースなしで進めます。</p></div>';
  }
  var lastTy=(function(){for(var i=g.events.length-1;i>=0;i--){var e=g.events[i];if(e.ty)return e.ty}return ''})();
- html+='<div class="grp"><h5>投球　① 球種 → '+(zEach()?'② コース → ③ 結果':'② 結果')+'</h5><div class="bgrid ptg">'
-  +PT_ORDER.map(function(c){return '<button class="key pt'+(c==='UN'?' un':'')+'" data-act="ty" data-v="'+c+'" aria-pressed="'+(UI.ty===c)+'">'+PT[c].s+'</button>'}).join('')
+ html+='<div class="grp"><h5>投球　球種：<b style="color:#e3b318">'+esc(PT[effTy(S)].n)+(UI.ty?'':'（自動）')+'</b>　'+(zEach()?'→ コース → 結果':'→ 結果')+'</h5><div class="bgrid ptg">'
+  +PT_ORDER.map(function(c){return '<button class="key pt'+(c==='UN'?' un':'')+'" data-act="ty" data-v="'+c+'" aria-pressed="'+(effTy(S)===c)+'">'+PT[c].s+'</button>'}).join('')
   +(lastTy?'<button class="key pt same" style="grid-column:span 4" data-act="ty" data-v="'+lastTy+'" aria-pressed="false">前と同じ（'+esc(PT[lastTy].n)+'）</button>':'')
   +'</div>'+(zEach()?'<div class="pzrow"><div class="pzbox">'+pzoneSvg(S.paPitches,row&&row.bats,UI.zt,true)+'<div class="pzh">'+(UI.zt?'<button class="linkbtn" data-act="zclear">コースを消す</button>':'コースをタップ（なくてもOK）')+'</div></div><div class="pzbtns">':'<div class="bgrid" style="margin-top:6px">')
-  +[['B','b','ボール'],['S','s','見逃し'],['K','s','空振り'],['F','','ファウル']].map(function(x){return '<button class="key big '+x[1]+'" data-act="pitch" data-v="'+x[0]+'"'+(UI.ty?'':' disabled')+'>'+x[2]+'</button>'}).join('')+(zEach()?'</div></div>':'</div>')
+  +[['B','b','ボール'],['S','s','見逃し'],['K','s','空振り'],['F','','ファウル']].map(function(x){return '<button class="key big '+x[1]+'" data-act="pitch" data-v="'+x[0]+'">'+x[2]+'</button>'}).join('')+(zEach()?'</div></div>':'</div>')
   +'<div style="text-align:right"><button class="linkbtn" data-act="zmode" style="padding:6px 0">コース入力：'+(zEach()?'毎球（タップ）':'打席の最後だけ')+' ⇄</button></div>'
 +'';
- html+='</div><div class="grp"><h5>打席結果</h5><div class="bgrid">'+RES_ORDER.map(function(r){var R=RES[r],why=resBlock(S,r)||((R.dir||r==='KR')&&!UI.ty?'球種が未選択':'');return '<button class="key '+(R.cls==='hit'?'x':R.cls==='out'?'o':R.cls==='so'?'s':R.cls==='bb'?'b':'')+'" data-act="res" data-v="'+r+'"'+(why?' disabled title="'+why+'のため選べません"':'')+'>'+R.btn+'</button>'}).join('')+'</div><p class="hint" style="margin-top:6px">今の状況（アウト・ランナー・カウント）でありえないプレーは押せなくなっています。打球が飛んだ結果と振り逃げは、先に球種を選んでから押します。</p></div>';
+ html+='</div><div class="grp"><h5>打席結果</h5><div class="bgrid">'+RES_ORDER.map(function(r){var R=RES[r],why=resBlock(S,r)||((R.dir||r==='KR')&&false?'':'');return '<button class="key '+(R.cls==='hit'?'x':R.cls==='out'?'o':R.cls==='so'?'s':R.cls==='bb'?'b':'')+'" data-act="res" data-v="'+r+'"'+(why?' disabled title="'+why+'のため選べません"':'')+'>'+R.btn+'</button>'}).join('')+'</div><p class="hint" style="margin-top:6px">今の状況（アウト・ランナー・カウント）でありえないプレーは押せなくなっています。球種を選ばなければ、直前の球と同じ球種（打席の1球目は直球）で入ります。</p></div>';
  var any=false,rh='<div class="grp"><h5>ランナー</h5>';
  for(var i=2;i>=0;i--){var rn=S.bases[i];if(!rn)continue;any=true;
   var nm=S.side[rn.side].rows[rn.row].name,nxt=i+1,blocked=i<2&&!!S.bases[nxt];
@@ -1290,6 +1308,7 @@ function keyFor(id){return (AUTH.keys&&AUTH.keys[id])||AUTH.admin||''}
 function canEdit(){return !!(G&&keyFor(G.id))}
 function isAdmin(){return !!AUTH.admin}
 function zEach(){return lsGet('dl.zmode','each')!=='last'}
+function effTy(S){var pp=S&&S.paPitches||[];return UI.ty||(pp.length&&pp[pp.length-1].ty)||'FB'}
 function zAttach(ev){if(zEach()&&UI.zt){var x=Math.max(0,Math.min(1,UI.zt[0]))*.9999,y=Math.max(0,Math.min(1,UI.zt[1]))*.9999;ev.zp=UI.zt.slice();ev.z=zFromP(x,y)}UI.zt=null;return ev}
 function nowSec(){return Math.floor(Date.now()/1000)}
 // a と b の先頭から何件が同じか
@@ -1958,14 +1977,14 @@ document.addEventListener('click',function(e){
   case 'zone':UI.zoneOn=!UI.zoneOn;UI.zsel=null;render();break;
   case 'zsel':UI.zsel=+v;render();break;
   case 'ty':UI.ty=UI.ty===v&&!t.classList.contains('same')?null:v;UI.zp=false;render();break;
-  case 'pitch':if(t.disabled||!UI.ty){toast('先に球種を選んでください',1500);return}
-   S=memoReplay(g);var pev=zAttach({t:'p',k:v,ty:UI.ty}),ends=(v==='B'&&S.b>=3)||((v==='S'||v==='K')&&S.s>=2);
+  case 'pitch':
+   S=memoReplay(g);var pev=zAttach({t:'p',k:v,ty:effTy(S)}),ends=(v==='B'&&S.b>=3)||((v==='S'||v==='K')&&S.s>=2);
    if(ends)pev.at=nowSec();UI.ty=null;UI.zp=ends&&!zEach();push(pev);break;
   case 'res':if(t.disabled)return;if(RES[v].dir){UI.pend=v;render();break}
-   var rev2={t:'pa',r:v,at:nowSec()};if(v==='KR'){rev2.ty=UI.ty;zAttach(rev2);UI.ty=null;UI.zp=!zEach()}else UI.zp=false;push(rev2);break;
-  case 'dir':var rr=UI.pend;UI.pend=null;var dev={t:'pa',r:rr,pos:+v,at:nowSec()};if(UI.ty)dev.ty=UI.ty;zAttach(dev);UI.ty=null;UI.zp=!zEach();push(dev);break;
+   var rev2={t:'pa',r:v,at:nowSec()};if(v==='KR'){rev2.ty=effTy(memoReplay(g));zAttach(rev2);UI.ty=null;UI.zp=!zEach()}else UI.zp=false;push(rev2);break;
+  case 'dir':var rr=UI.pend;UI.pend=null;var dev={t:'pa',r:rr,pos:+v,at:nowSec()};dev.ty=effTy(memoReplay(g));zAttach(dev);UI.ty=null;UI.zp=!zEach();push(dev);break;
   case 'zpick':UI.zp=false;push({t:'z',z:+v});break;
-  case 'ztap':var rc=t.getBoundingClientRect(),sx=(e.clientX-rc.left)/rc.width*300,sy=(e.clientY-rc.top)/rc.height*270;
+  case 'ztap':var rc=t.getBoundingClientRect(),sx=(e.clientX-rc.left)/rc.width*330-10,sy=(e.clientY-rc.top)/rc.height*270;
    var zx=1-Math.max(-0.08,Math.min(1.08,(sx-ZG.x)/ZG.w)),zy=Math.max(-0.08,Math.min(1.08,(sy-ZG.y)/ZG.h));UI.zt=[Math.round(zx*100)/100,Math.round(zy*100)/100];if(navigator.vibrate)try{navigator.vibrate(6)}catch(x){}render();break;
   case 'zclear':UI.zt=null;render();break;
   case 'zmode':lsSet('dl.zmode',zEach()?'last':'each');UI.zt=null;render();toast(zEach()?'コースを毎球タップで入れます':'コースは打席の最後の球だけ入れます');break;
