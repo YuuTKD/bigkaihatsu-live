@@ -255,6 +255,7 @@ input::-webkit-date-and-time-value{text-align:left}
 .seg3{grid-template-columns:repeat(3,1fr)}
 .pzrow{display:grid;grid-template-columns:minmax(0,1.9fr) minmax(0,1fr);gap:8px;margin-top:8px;align-items:stretch}
 .pzbox{background:#000;border:1px solid #333;border-radius:6px;padding:2px}.pz{width:100%;display:block}.pz.tap{cursor:crosshair;touch-action:manipulation}
+.sn{position:absolute;left:-7px;top:-9px;width:26px;height:26px;border-radius:50%;background:#e3b318;color:#111;font:800 15px/1 'Barlow Semi Condensed',sans-serif;display:grid;place-items:center;z-index:3;box-shadow:0 0 0 2px #000}.sn.in{position:static;display:inline-grid;margin-right:6px;vertical-align:middle;width:22px;height:22px;font-size:13px;box-shadow:none}.pzbox,.pzbtns{position:relative}
 .pzh{text-align:center;font-size:11.5px;color:var(--mute);min-height:30px;display:grid;place-items:center}.pzh .linkbtn{padding:4px;font-size:12px}
 .pzbtns{display:grid;grid-template-rows:repeat(4,1fr);gap:6px}.pzbtns .key{min-height:0;height:100%}
 .tools{display:grid;grid-template-columns:1fr;gap:8px;margin-top:10px}.tools .btn{width:100%;justify-content:flex-start;text-align:left}
@@ -926,10 +927,10 @@ function scorerSheet(g,S){
   html+='</div><div class="row" style="margin-top:8px;justify-content:center"><button class="btn" data-act="zskip">コースは入れない</button></div><p class="hint" style="margin-top:4px;text-align:center">次の球種を押しても、コースなしで進めます。</p></div>';
  }
  var lastTy=(function(){for(var i=g.events.length-1;i>=0;i--){var e=g.events[i];if(e.ty)return e.ty}return ''})();
- html+='<div class="grp"><h5>投球　球種：<b style="color:#e3b318">'+esc(PT[effTy(S)].n)+(UI.ty?'':'（自動）')+'</b>　'+(zEach()?'→ コース → 結果':'→ 結果')+'</h5><div class="bgrid ptg">'
+ html+='<div class="grp"><h5><span class="sn in">①</span>球種：<b style="color:#e3b318">'+esc(PT[effTy(S)].n)+(UI.ty?'':'（自動）')+'</b>'+(zEach()?'':'　→ ② 結果')+'</h5><div class="bgrid ptg">'
   +PT_ORDER.map(function(c){return '<button class="key pt'+(c==='UN'?' un':'')+'" data-act="ty" data-v="'+c+'" aria-pressed="'+(effTy(S)===c)+'">'+PT[c].s+'</button>'}).join('')
   +(lastTy?'<button class="key pt same" style="grid-column:span 4" data-act="ty" data-v="'+lastTy+'" aria-pressed="false">前と同じ（'+esc(PT[lastTy].n)+'）</button>':'')
-  +'</div>'+(zEach()?'<div class="pzrow"><div class="pzbox">'+pzoneSvg(S.paPitches,row&&row.bats,UI.zt,true)+'<div class="pzh">'+(UI.zt?'<button class="linkbtn" data-act="zclear">コースを消す</button>':'コースをタップ（なくてもOK）')+'</div></div><div class="pzbtns">':'<div class="bgrid" style="margin-top:6px">')
+  +'</div>'+(zEach()?'<div class="pzrow"><div class="pzbox"><span class="sn">②</span>'+pzoneSvg(S.paPitches,row&&row.bats,UI.zt,true)+'<div class="pzh">'+(UI.zt?'<button class="linkbtn" data-act="zclear">コースを消す</button>':'コースをタップ（なくてもOK）')+'</div></div><div class="pzbtns"><span class="sn">③</span>':'<div class="bgrid" style="margin-top:6px">')
   +[['B','b','ボール'],['S','s','見逃し'],['K','s','空振り'],['F','','ファウル']].map(function(x){return '<button class="key big '+x[1]+'" data-act="pitch" data-v="'+x[0]+'">'+x[2]+'</button>'}).join('')+(zEach()?'</div></div>':'</div>')
   +'<div style="text-align:right"><button class="linkbtn" data-act="zmode" style="padding:6px 0">コース入力：'+(zEach()?'毎球（タップ）':'打席の最後だけ')+' ⇄</button></div>'
 +'';
