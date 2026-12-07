@@ -261,7 +261,7 @@ input::-webkit-date-and-time-value{text-align:left}
 .pzbtns{display:grid;grid-template-rows:repeat(4,1fr);gap:6px}.pzbtns .key{min-height:0;height:100%}
 .tools{display:grid;grid-template-columns:1fr;gap:8px;margin-top:10px}.tools .btn{width:100%;justify-content:flex-start;text-align:left}
 .mixc{display:inline-block;margin:2px 8px 2px 0;font-size:13px;font-weight:700;white-space:nowrap}.mixc b{color:var(--gold)}
-.rnote{margin-top:8px;padding:8px 10px;background:#15130b;border:1px solid #3a3320;border-radius:6px;font-size:13.5px;line-height:1.55}.rnote b{display:block;color:var(--gold);font-size:12px;margin-bottom:2px}.rank{display:inline-flex;width:24px;height:24px;border-radius:50%;background:var(--gold);color:#000;align-items:center;justify-content:center;font-weight:900;margin-right:2px}.rcardx.lo,.lo>td,tr.lo td{opacity:.6}tr.memo td{text-align:left;padding:2px 8px 10px;font-size:12.5px;color:#cbb877;border-bottom:1px solid var(--line)}tr.tap td{border-bottom:0}.rcardx{margin-top:10px;background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:12px}
+.tapx{cursor:pointer}.rnote{margin-top:8px;padding:8px 10px;background:#15130b;border:1px solid #3a3320;border-radius:6px;font-size:13.5px;line-height:1.55}.rnote b{display:block;color:var(--gold);font-size:12px;margin-bottom:2px}.rank{display:inline-flex;width:24px;height:24px;border-radius:50%;background:var(--gold);color:#000;align-items:center;justify-content:center;font-weight:900;margin-right:2px}.rcardx.lo,.lo>td,tr.lo td{opacity:.6}tr.memo td{text-align:left;padding:2px 8px 10px;font-size:12.5px;color:#cbb877;border-bottom:1px solid var(--line)}tr.tap td{border-bottom:0}.rcardx{margin-top:10px;background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:12px}
 .rch{display:flex;flex-wrap:wrap;align-items:center;gap:8px}.rch b{font-size:16px}.rch .mute{font-size:12px;font-weight:500}
 .rkv{display:flex;gap:6px 10px;flex-wrap:wrap;align-items:baseline;margin-top:8px;font-size:13px}.rkv span{color:var(--mute);font-weight:500}.rkv b{font-family:var(--f-num);font-size:18px;margin-right:6px}
 .rline{margin-top:6px;font-size:13px;line-height:1.6}.rl{display:inline-block;min-width:92px;color:var(--mute);font-size:12px;font-weight:500}
@@ -567,7 +567,7 @@ function pa(S,r,pos,ev){
  if(R.dir){P.np++;S.paPitches.push({k:'X',z:ev.z==null?null:ev.z,ty:ev.ty||null,zp:ev.zp||null,v:ev.v||null});if(ev.v)(P.sp||(P.sp=[])).push({ty:ev.ty||'',v:ev.v})}
  if(r==='KR'){P.np++;S.paPitches.push({k:'K',z:ev.z==null?null:ev.z,ty:ev.ty||null,zp:ev.zp||null,v:ev.v||null});if(ev.v)(P.sp||(P.sp=[])).push({ty:ev.ty||'',v:ev.v})}
  P.bf++;S.cur.n++;
- var risp0=!!(S.bases[1]||S.bases[2]);var item={k:'pa',risp:risp0,ei:S.ei,eet:ev.t||'pa',n:S.cur.n,slot:slot,name:row.name,no:row.no,anon:row.anon,outsBefore:S.outs,basesBefore:baseDesc(S.bases),r:r,pos:pos,
+ var risp0=!!(S.bases[1]||S.bases[2]);var bits0=(S.bases[0]?1:0)+(S.bases[1]?2:0)+(S.bases[2]?4:0);var item={k:'pa',risp:risp0,bits0:bits0,ppid:P.pid||'',npE:P.np,ei:S.ei,eet:ev.t||'pa',n:S.cur.n,slot:slot,name:row.name,no:row.no,anon:row.anon,outsBefore:S.outs,basesBefore:baseDesc(S.bases),r:r,pos:pos,
   pitches:S.paPitches.slice(),at:ev.at||null,z:(function(){var lp=S.paPitches[S.paPitches.length-1];return lp&&lp.z!=null?lp.z:null})(),runs:0,pid:row.pid||'',bats:row.bats||'右',pn:P.name,pno:P.no||'',pth:P.throws||'右',label:shortLab(r,pos),text:longLab(r,pos),cls:R.cls,side:bs};
  var batter={side:bs,row:rowI,pit:pIdx,ue:(r==='E'||r==='INT')},ueEv=(r==='E');
  var rbiOK=!(r==='E'||r==='DP');
@@ -1484,6 +1484,7 @@ function render(){
  else if(UI.screen==='pitmgr')h=renderPitMgr();
  else if(UI.screen==='opps')h=renderOpps();
  else if(UI.screen==='report')h=renderReport();
+ else if(UI.screen==='plrep')h=renderPlRep();
  else h=renderList();
  morph(app,h);
  stash();
@@ -1517,7 +1518,7 @@ function renderList(){
  html+=anBtns()+'<p class="hint">試合をタップすると速報が見られます。画面は自動で更新されます。</p>';
  return html+listFoot();
 }
-function anBtns(){return '<div class="tools" style="margin-top:14px"><button class="btn" data-act="opps">相手チーム・試合前レポート</button>'+(isAdmin()?'<button class="btn" data-act="pitmgr">投手の登板管理</button>':'')+'</div>'}
+function anBtns(){return '<div class="tools" style="margin-top:14px"><button class="btn" data-act="opps">相手チーム・試合前レポート</button><button class="btn" data-act="plrep">選手レポート（自チームの投手・打者）</button>'+(isAdmin()?'<button class="btn" data-act="pitmgr">投手の登板管理</button>':'')+'</div>'}
 function listFoot(){
  var html='<div class="foot">'+(isAdmin()?'<button class="linkbtn" data-act="modal" data-v="adminchg">合言葉を変更</button><button class="linkbtn" data-act="admin-out">管理者ログアウト</button>':'<button class="linkbtn" data-act="modal" data-v="admin">管理者ログイン</button>')+'</div></div>';
  if(UI.modal)html+=modalHtml(null,null);
@@ -1758,9 +1759,9 @@ function loadAN(force){
  call('getAllGames',AUTH.admin||'').then(function(r){AN=buildAN((r&&r.games)||[]);render()}).catch(function(){AN.busy=false;AN.err=true;render()});
 }
 function ourSideOf(m){var tm=TEAM(),s=m.our==='away'?0:m.our==='home'?1:-1;if(s<0&&tm.name){if((m.away||{}).name===tm.name)s=0;else if((m.home||{}).name===tm.name)s=1}return s}
-function paRec(it,hf,gi){return {risp:!!it.risp,r:it.r,pos:it.pos,z:it.z,pitches:it.pitches||[],date:gi.date,gid:gi.id,bats:it.bats||'右',pth:it.pth||'右',inn:hf.inning,label:it.label,cls:it.cls}}
+function paRec(it,hf,gi){return {kind:gi.kind||'',opp:gi.opp||'',bits:it.bits0|0,outs:it.outsBefore|0,npS:(it.npE|0)-((it.pitches||[]).length),pn:it.pn||'',risp:!!it.risp,r:it.r,pos:it.pos,z:it.z,pitches:it.pitches||[],date:gi.date,gid:gi.id,bats:it.bats||'右',pth:it.pth||'右',inn:hf.inning,label:it.label,cls:it.cls}}
 function buildAN(games){
- var A={ok:true,t:Date.now(),pit:{},opp:{},games:[],det:false};
+ var A={ok:true,t:Date.now(),pit:{},opp:{},ob:{},games:[],det:false};
  games.forEach(function(x){
   var m=x.meta||{},side=ourSideOf(m);if(side<0)return;
   var g=toGame({id:x.id,rev:0,meta:m,events:x.events||[]}),S=replay(g),os=1-side,on=tname(g,os),ok=oppKey(on);
@@ -1769,13 +1770,13 @@ function buildAN(games){
   (function(){var fst=null;S.halves.forEach(function(hf){if(fst)return;hf.items.forEach(function(it){if(!fst&&it.runs>0)fst=hf.half===side?'us':'them'})});gi.first=fst;gi.lt=(S.line[os]||[]).map(function(v){return v|0});var p0=S.side[os].pit[0];gi.sp=p0?{name:p0.name,outs:p0.outs,np:p0.np}:null;gi.sb=S.side[os].rows.reduce(function(a,r){return a+(r.sb|0)},0);gi.err=S.E[os]|0})();
   A.games.push(gi);
   S.side[side].pit.forEach(function(p,i){if(!p.np&&!p.bf&&!p.outs)return;var k=p.pid||('n:'+p.name);
-   var q=A.pit[k]||(A.pit[k]={key:k,pid:p.pid,name:p.name,no:p.no,apps:[]});q.apps.push({date:gi.date,np:p.np,outs:p.outs,bf:p.bf,gs:!i,id:x.id,opp:on,r:p.r,so:p.so})});
+   var q=A.pit[k]||(A.pit[k]={key:k,pid:p.pid,name:p.name,no:p.no,throws:p.throws,apps:[],pas:[],sp:[]});q.apps.push({date:gi.date,np:p.np,outs:p.outs,bf:p.bf,gs:!i,id:x.id,opp:on,r:p.r,er:p.er,so:p.so,kind:gi.kind});(p.sp||[]).forEach(function(z){q.sp.push(z)})});
   var O=A.opp[ok]||(A.opp[ok]={key:ok,name:on,games:[],bat:{},pit:{},ours:{}});O.games.push(gi);
   S.side[os].pit.forEach(function(p){if(!p.bf)return;var k=p.name+'#'+(p.no||'');var q=O.pit[k]||(O.pit[k]={name:p.name,no:p.no,throws:p.throws,pas:[],np:0,outs:0,g:0});q.np+=p.np;q.outs+=p.outs;q.g++;q.sp=q.sp||[];(p.sp||[]).forEach(function(x){q.sp.push(x)})});
   S.halves.forEach(function(hf){hf.items.forEach(function(it){if(it.k!=='pa')return;var rec=paRec(it,hf,gi);
-   if(it.side===os){if(it.anon)return;var bk=it.name+'#'+(it.no||'');var b=O.bat[bk]||(O.bat[bk]={name:it.name,no:it.no,bats:it.bats,pas:[]});b.pas.push(rec)}
+   if(it.side===os){var pk3=it.ppid||('n:'+it.pn),qp=A.pit[pk3];if(qp){qp.pas=qp.pas||[];qp.pas.push(rec)}if(it.anon)return;var bk=it.name+'#'+(it.no||'');var b=O.bat[bk]||(O.bat[bk]={name:it.name,no:it.no,bats:it.bats,pas:[]});b.pas.push(rec)}
    else{var pk=(it.pn||'相手投手')+'#'+(it.pno||'');var q2=O.pit[pk]||(O.pit[pk]={name:it.pn||'相手投手',no:it.pno,throws:it.pth,pas:[],np:0,outs:0,g:0});q2.pas.push(rec);
-    var uk=it.pid||('n:'+it.name);var u=O.ours[uk]||(O.ours[uk]={name:it.name,no:it.no,pas:[]});u.pas.push(rec)}
+    var ok2=it.pid||('n:'+it.name);var obb=A.ob[ok2]||(A.ob[ok2]={name:it.name,no:it.no,pas:[]});obb.pas.push(rec);var uk=it.pid||('n:'+it.name);var u=O.ours[uk]||(O.ours[uk]={name:it.name,no:it.no,pas:[]});u.pas.push(rec)}
   })});
  });
  return A;
@@ -1894,6 +1895,93 @@ function flowHtml(O){var gs=O.games.filter(function(g){return g.started});if(!gs
   +row('相手の得点','1〜3回 <b>'+rn[0]+'</b>点・4〜6回 <b>'+rn[1]+'</b>点・7回以降 <b>'+rn[2]+'</b>点（計'+tot+'点）')
   +(sn?row('相手の先発','平均 <b>'+ip(Math.round(so/sn))+'</b>回・<b>'+Math.round(sp/sn)+'</b>球で降りる（'+sn+'試合）'):'')
   +row('走塁・守備','盗塁 <b>'+sb+'</b>（1試合'+(sb/n).toFixed(1)+'）・失策 <b>'+er+'</b>')+'</div>'}
+/* ===== 選手レポート（自チームの投手・打者）／相手打者の作戦メモ ===== */
+function rowL(l,h){return '<div class="rline"><span class="rl">'+l+'</span>'+h+'</div>'}
+function chipV(l,v,sub){return '<span class="mixc"><b>'+l+'</b> '+v+(sub?' <span class="mute" style="font-size:11px">'+sub+'</span>':'')+'</span>'}
+function avS(s){return s.ab?avgOf(s)+' <span class="mute" style="font-size:11px">'+s.h+'/'+s.ab+'</span>':'—'}
+function swingsOf(pas){var o={n:0,sw:0,wh:0,cs:0,b:0,fpn:0,fsw:0,fpk:0,byTy:{}};pas.forEach(function(p){(p.pitches||[]).forEach(function(q,i){o.n++;var sw=(q.k==='K'||q.k==='F'||q.k==='X');if(sw)o.sw++;if(q.k==='K')o.wh++;if(q.k==='S')o.cs++;if(q.k==='B')o.b++;if(i===0){o.fpn++;if(sw)o.fsw++;if(q.k!=='B')o.fpk++}
+ if(q.ty&&q.ty!=='UN'){var t=o.byTy[q.ty]||(o.byTy[q.ty]={n:0,sw:0,wh:0,cs:0,b:0});t.n++;if(sw)t.sw++;if(q.k==='K')t.wh++;if(q.k==='S')t.cs++;if(q.k==='B')t.b++}})});return o}
+function tyRes(pas){var m={};pas.forEach(function(p){var R=RES[p.r];if(!R)return;var a=p.pitches||[],lp=a[a.length-1];if(!lp||!lp.ty||lp.ty==='UN')return;var o=m[lp.ty]||(m[lp.ty]={ab:0,h:0,pa:0,so:0});o.pa++;if(R.ab)o.ab++;if(R.hit)o.h++;if(p.r==='SO'||p.r==='SOL'||p.r==='KR')o.so++});return m}
+function behindMix(pas){var m={},n=0;pas.forEach(function(p){var b=0,st=0;(p.pitches||[]).forEach(function(q){if(b>st&&q.ty&&q.ty!=='UN'){m[q.ty]=(m[q.ty]||0)+1;n++}if(q.k==='B')b++;else if(q.k==='S'||q.k==='K'||(q.k==='F'&&st<2))st++})});return {m:m,n:n}}
+function recentG(pas,n){var ids=[],last={};pas.forEach(function(p){if(!(p.gid in last)){last[p.gid]=p.date;ids.push(p.gid)}});ids.sort(function(a,b){return last[a]<last[b]?-1:last[a]>last[b]?1:0});var take=ids.slice(-n);return pas.filter(function(p){return take.indexOf(p.gid)>=0})}
+function kindF(arr,k){return k&&k!=='all'?arr.filter(function(x){return x.kind===k}):arr}
+function pc(a,b){return b?Math.round(a*100/b):0}
+function batTact(pas,s,det,role){var L=[],own=role==='own',sw=swingsOf(pas);if(s.pa<3)return ['データ少（'+s.pa+'打席）'];
+ var base=s.ab?s.h/s.ab:0,rs=subStat(pas,function(p){return p.risp}),two=subStat(pas,reachTwo),fp=subStat(pas,function(p){return p.pitches&&p.pitches.length===1&&RES[p.r]&&RES[p.r].dir});
+ var vl=subStat(pas,function(p){return p.pth==='左'}),vr=subStat(pas,function(p){return p.pth!=='左'});
+ if(rs.ab>=4){var ra=rs.h/rs.ab;if(ra>=base+.08)L.push(own?'得点圏に強い（'+avgOf(rs)+'）→ 走者を置いて回したい':'得点圏で打つ（'+avgOf(rs)+'）→ 走者を進めたあとは勝負を慎重に');else if(ra<=base-.08)L.push(own?'得点圏で打てていない（'+avgOf(rs)+'）→ 後ろの打者に託す／バントも選択肢':'得点圏は抑えている（'+avgOf(rs)+'）→ 走者を置いても勝負できる')}
+ if(two.ab>=4&&two.h/two.ab<=.15)L.push(own?'追い込まれると打てない（'+avgOf(two)+'）→ 早いカウントから積極的に':'追い込めば打ち取れる（'+avgOf(two)+'）→ 追い込むまで丁寧に');
+ if(sw.fpn>=5){var fr=sw.fsw/sw.fpn;if(fr>=.5)L.push(own?'初球から振りにいく（'+Math.round(fr*100)+'%）':'初球から振ってくる（'+Math.round(fr*100)+'%）→ 初球はボール球から入る');else if(fr<=.2)L.push(own?'初球は見送りが多い（振る'+Math.round(fr*100)+'%）→ 甘い初球は打ちにいく':'初球は見送る（振る'+Math.round(fr*100)+'%）→ 初球ストライクで有利に')}
+ if(fp.ab>=3&&fp.h/fp.ab>=.4)L.push(own?'初球を打って結果が出ている（'+avgOf(fp)+'）':'初球の甘い球は打たれる（'+avgOf(fp)+'）');
+ if(vl.ab>=5&&vr.ab>=5){var d=vl.h/vl.ab-vr.h/vr.ab;if(d>=.1)L.push((own?'左投手に強い':'左投手を打つ')+'（左'+avgOf(vl)+'／右'+avgOf(vr)+'）'+(own?'':'→ 左投手の起用は慎重に'));else if(d<=-.1)L.push((own?'右投手に強い':'右投手を打つ')+'（右'+avgOf(vr)+'／左'+avgOf(vl)+'）')}
+ if(s.gb+s.fb>=5){var g=s.gb/(s.gb+s.fb);if(g>=.65)L.push(own?'ゴロが多い（'+Math.round(g*100)+'%）→ 走者一塁は併殺に注意。進塁打向き':'ゴロが多い（'+Math.round(g*100)+'%）→ 併殺を狙える。内野は定位置か中間');else if(g<=.35)L.push(own?'フライが多い（'+Math.round((1-g)*100)+'%）→ 外野フライで走者を進めやすい':'フライが多い（'+Math.round((1-g)*100)+'%）→ 外野は少し深く')}
+ var dp=pas.filter(function(p){return p.r==='DP'}).length;if(own&&dp>=2)L.push('併殺打が'+dp+'回→ 走者一塁ではエンドランやバントも検討');
+ if(det){tyNote(pas).forEach(function(x){L.push(x)});Object.keys(sw.byTy).forEach(function(k){var t=sw.byTy[k];if(t.sw>=5&&t.wh/t.sw>=.35)L.push(ptS(k)+'の空振り率が高い（'+pc(t.wh,t.sw)+'%）'+(own?'→ 見極めたい':'→ 決め球に使える'))})}
+ var rc=recentG(pas,5),rcs=paStat(rc);if(rc.length&&rcs.ab>=8&&s.ab>=15){var rd=rcs.h/rcs.ab-base;if(rd>=.1)L.push('直近5試合は好調（'+avgOf(rcs)+'）');else if(rd<=-.1)L.push('直近5試合は不調（'+avgOf(rcs)+'）')}
+ if(!L.length)L.push('目立つ傾向はまだありません');return L}
+function batFull(pas,det,role){var s=paStat(pas),sw=swingsOf(pas),own=role==='own',h='';
+ var rs=subStat(pas,function(p){return p.risp}),nr=subStat(pas,function(p){return !p.bits}),o2=subStat(pas,function(p){return p.outs===2}),two=subStat(pas,reachTwo),fp=subStat(pas,function(p){return p.pitches&&p.pitches.length===1&&RES[p.r]&&RES[p.r].dir}),vl=subStat(pas,function(p){return p.pth==='左'}),vr=subStat(pas,function(p){return p.pth!=='左'});
+ h+=rowL('状況別の打率',chipV('得点圏',avS(rs))+chipV('走者なし',avS(nr))+chipV('2アウト',avS(o2))+chipV('追い込まれ後',avS(two))+chipV('初球を打つ',avS(fp))+chipV('左投手',avS(vl))+chipV('右投手',avS(vr)));
+ h+=rowL('打球のタイプ',chipV('ゴロ',s.gb)+chipV('フライ',s.fb)+chipV('三振',s.so)+chipV('四死球',s.bb)+chipV('長打',s.xb));
+ if(s.nd)h+=rowL('打球方向',dirHtml(s));
+ if(sw.n)h+=rowL('スイング',chipV('初球を振る',sw.fpn?pc(sw.fsw,sw.fpn)+'%':'—')+chipV('空振り率',sw.sw?pc(sw.wh,sw.sw)+'%':'—','振った'+sw.sw+'球')+chipV('見逃しストライク',sw.cs));
+ if(det){var tr=tyRes(pas),ks=Object.keys(tr).filter(function(k){return tr[k].pa>=2}).sort(function(a,b){return tr[b].pa-tr[a].pa}).slice(0,6);
+  if(ks.length)h+=rowL('球種別（最後の球）',ks.map(function(k){var t=tr[k],w=sw.byTy[k];return chipV(esc(ptS(k)),t.ab?avg3(t.h,t.ab):'—',t.h+'/'+t.ab+(w&&w.sw>=3?'・空振'+pc(w.wh,w.sw)+'%':''))}).join(''));
+  h+=zoneGrid(s)}
+ var rc=recentG(pas,5);if(rc.length){var rcs=paStat(rc);h+=rowL('直近5試合',chipV('打率',avS(rcs))+'<span style="font-size:13px">'+rc.slice(-8).map(function(p){return '<span class="pchip">'+esc(p.label)+'</span>'}).join('')+'</span>')}
+ return h}
+function pitNoteOwn(q,pas,s,det){var L=[],sw=swingsOf(pas);if(s.pa<3)return ['データ少（'+s.pa+'打席）'];var base=s.ab?s.h/s.ab:0;
+ var l=subStat(pas,function(p){return p.bats==='左'}),r=subStat(pas,function(p){return p.bats!=='左'});
+ if(l.ab>=5&&r.ab>=5){var d=l.h/l.ab-r.h/r.ab;if(d>=.08)L.push('左打者に弱い（左'+avgOf(l)+'／右'+avgOf(r)+'）→ 左打者が続く場面は交代を検討');else if(d<=-.08)L.push('右打者に弱い（右'+avgOf(r)+'／左'+avgOf(l)+'）→ 右の強打者には注意')}
+ var t1=subStat(pas,function(p){return p.npS<=60}),t2=subStat(pas,function(p){return p.npS>60});
+ if(t1.ab>=5&&t2.ab>=5&&t2.h/t2.ab-t1.h/t1.ab>=.08)L.push('60球を超えると打たれる（'+avgOf(t1)+'→'+avgOf(t2)+'）→ 60球前後が交代の目安');
+ var rs=subStat(pas,function(p){return p.risp});if(rs.ab>=5){var ra=rs.h/rs.ab;if(ra>=base+.08)L.push('得点圏で打たれやすい（'+avgOf(rs)+'）→ 走者を出したら早めに間を取る・継投も');else if(ra<=base-.08)L.push('ピンチに強い（得点圏'+avgOf(rs)+'）')}
+ if(sw.fpn>=4){var f=sw.fpk/sw.fpn;if(f>=.65)L.push('初球ストライク率が高い（'+Math.round(f*100)+'%）');else if(f<=.5)L.push('初球ボールが多い（ストライク'+Math.round(f*100)+'%）→ 制球を立て直す指示を')}
+ if(s.pa>=5&&s.bb/s.pa>=.12)L.push('四死球が多い（'+pc(s.bb,s.pa)+'%）');
+ if(det){var tr=tyRes(pas);Object.keys(sw.byTy).forEach(function(k){var t=sw.byTy[k];if(t.sw>=5&&t.wh/t.sw>=.3)L.push(ptS(k)+'が決め球（空振り'+pc(t.wh,t.sw)+'%）')});Object.keys(tr).forEach(function(k){var t=tr[k];if(t.ab>=4&&t.h/t.ab>=.35)L.push(ptS(k)+'を打たれている（'+avg3(t.h,t.ab)+'）→ 多投を避ける')});
+  var sps=(q.sp||[]).filter(function(x){return x.ty==='FB'&&x.v});if(sps.length>=5)L.push('直球は平均'+Math.round(sps.reduce(function(a,x){return a+x.v},0)/sps.length)+'km')}
+ var ri=restInfo(q.key);if(ri&&(ri.lvl==='red'||ri.lvl==='amber'))L.push('登板間隔に注意：'+restText(ri));
+ if(!L.length)L.push('目立つ傾向はまだありません');return L}
+function pitFull(q,pas,apps,det){var s=paStat(pas),sw=swingsOf(pas),h='',base=s.ab?s.h/s.ab:0;
+ var outs=0,er=0,rr=0,so=0,np=0;apps.forEach(function(a){outs+=a.outs;er+=a.er|0;rr+=a.r;so+=a.so;np+=a.np});
+ h+='<div class="rkv"><span>登板</span><b>'+apps.length+'</b><span>回</span><b>'+ip(outs)+'</b><span>防御率</span><b>'+(outs?(er*27/outs).toFixed(2):'—')+'</b><span>失点</span><b>'+rr+'</b><span>球数</span><b>'+np+'</b></div>';
+ h+='<div class="rkv"><span>被打率</span><b>'+avgOf(s)+'</b><span>奪三振</span><b>'+so+'</b><span>四死球</span><b>'+s.bb+'</b><span>被本塁打</span><b>'+s.hr+'</b></div>';
+ h+=rowL('制球',chipV('初球ストライク',sw.fpn?pc(sw.fpk,sw.fpn)+'%':'—')+chipV('ストライク率',sw.n?pc(sw.n-sw.b,sw.n)+'%':'—')+chipV('空振り率',sw.n?pc(sw.wh,sw.n)+'%':'—','全投球')+chipV('四死球率',s.pa?pc(s.bb,s.pa)+'%':'—'));
+ var l=subStat(pas,function(p){return p.bats==='左'}),r=subStat(pas,function(p){return p.bats!=='左'});
+ h+=rowL('左右別',chipV('左打者',avS(l),'三振'+l.so+'・四死球'+l.bb)+chipV('右打者',avS(r),'三振'+r.so+'・四死球'+r.bb));
+ var rs=subStat(pas,function(p){return p.risp}),nr=subStat(pas,function(p){return !p.bits});
+ h+=rowL('走者別',chipV('走者なし',avS(nr))+chipV('得点圏',avS(rs)));
+ var tiers=[[0,30,'1〜30球'],[31,60,'31〜60球'],[61,90,'61〜90球'],[91,999,'91球〜']];
+ h+=rowL('球数別の被打率',tiers.map(function(t){var x=subStat(pas,function(p){return p.npS>=t[0]-(t[0]?1:0)&&p.npS<=t[1]-1&&true});return ''}).join('')+tiers.map(function(t){var x=subStat(pas,function(p){return p.npS>=t[0]&&p.npS<=t[1]});return chipV(t[2],avS(x))}).join(''));
+ if(det){h+=rowL('球種',mixHtml(s.mix,s.nmix,6));h+=rowL('初球',mixHtml(s.first,s.nfirst,3));var bm=behindMix(pas);h+=rowL('ボール先行時',mixHtml(bm.m,bm.n,3));h+=rowL('追い込んでから',mixHtml(s.two,s.ntwo,3));h+=rowL('三振を取った球',mixHtml(s.kty,s.nk,3));
+  var tr=tyRes(pas),ks=Object.keys(sw.byTy).filter(function(k){return sw.byTy[k].n>=5}).sort(function(a,b){return sw.byTy[b].n-sw.byTy[a].n}).slice(0,6);
+  if(ks.length)h+=rowL('球種別の成績',ks.map(function(k){var t=sw.byTy[k],x=tr[k];return chipV(esc(ptS(k)),'空振り'+(t.sw?pc(t.wh,t.sw):0)+'%',(x&&x.ab?'被'+avg3(x.h,x.ab):'')+'・'+t.n+'球')}).join(''));
+  h+=spdHtml(q.sp);h+=zoneGrid(s)}
+ var byO={};apps.forEach(function(a){var o=byO[a.opp]||(byO[a.opp]={n:0,outs:0,r:0});o.n++;o.outs+=a.outs;o.r+=a.r});var os=Object.keys(byO);
+ if(os.length)h+=rowL('相手別',os.slice(0,8).map(function(k){var o=byO[k];return chipV(esc(k),o.n+'試合',ip(o.outs)+'回・失'+o.r)}).join(''));
+ var ri=restInfo(q.key);if(ri)h+=rowL('登板間隔',esc(restText(ri)));
+ return h}
+function renderPlRep(){
+ var html=anTop('選手レポート');if(!AN||!AN.ok)return html+anLoading();
+ var tab=UI.pltab||'pit',kd=UI.plk||'all',open=UI.plopen||'',det=AN.det;
+ html+='<div class="subtabs" role="tablist"><button role="tab" aria-selected="'+(tab==='pit')+'" data-act="pl-tab" data-v="pit">自チームの投手</button><button role="tab" aria-selected="'+(tab==='bat')+'" data-act="pl-tab" data-v="bat">自チームの打者</button></div>'
+  +'<div class="seg" style="margin:10px 0"><button data-act="pl-k" data-v="all" aria-pressed="'+(kd==='all')+'">全部</button><button data-act="pl-k" data-v="official" aria-pressed="'+(kd==='official')+'">大会</button><button data-act="pl-k" data-v="practice" aria-pressed="'+(kd==='practice')+'">練習試合</button></div>';
+ if(tab==='pit'){
+  var ks=Object.keys(AN.pit).filter(function(k){return kindF(AN.pit[k].apps,kd).length}).sort(function(a,b){var x=AN.pit[a].apps.map(function(v){return v.date}).sort().pop(),y=AN.pit[b].apps.map(function(v){return v.date}).sort().pop();return x<y?1:x>y?-1:0});
+  if(!ks.length)html+='<p class="hint">投手の記録はまだありません。</p>';
+  ks.forEach(function(k){var q=AN.pit[k],pas=kindF(q.pas||[],kd),apps=kindF(q.apps,kd),s=paStat(pas),op=open===k,outs=0,er=0;apps.forEach(function(a){outs+=a.outs;er+=a.er|0});
+   html+='<div class="rcardx'+lowN(s.pa)+'"><div class="rch tapx" data-act="plopen" data-v="'+esc(k)+'"><b>'+(q.no?'#'+esc(q.no)+' ':'')+esc(q.name)+'</b>'+(q.throws?'<span class="hand '+handCls(q.throws)+'">'+esc(q.throws)+'投</span>':'')+'<span class="mute">'+apps.length+'登板・'+ip(outs)+'回'+(op?'':'　▼')+'</span></div>'
+    +'<div class="rkv"><span>防御率</span><b>'+(outs?(er*27/outs).toFixed(2):'—')+'</b><span>被打率</span><b>'+avgOf(s)+'</b><span>三振</span><b>'+s.so+'</b><span>四死球</span><b>'+s.bb+'</b></div>'
+    +noteBox('起用・配球メモ',pitNoteOwn(q,pas,s,det).slice(0,op?8:2))+(op?pitFull(q,pas,apps,det):'')+'</div>'});
+ }else{
+  var bk=Object.keys(AN.ob).filter(function(k){return kindF(AN.ob[k].pas,kd).length}).sort(function(a,b){return kindF(AN.ob[b].pas,kd).length-kindF(AN.ob[a].pas,kd).length});
+  if(!bk.length)html+='<p class="hint">打者の記録はまだありません。</p>';
+  bk.forEach(function(k){var b=AN.ob[k],pas=kindF(b.pas,kd),s=paStat(pas),op=open===k,rs=subStat(pas,function(p){return p.risp});
+   html+='<div class="rcardx'+lowN(s.pa)+'"><div class="rch tapx" data-act="plopen" data-v="'+esc(k)+'"><b>'+(b.no?'#'+esc(b.no)+' ':'')+esc(b.name)+'</b><span class="mute">'+s.pa+'打席'+(op?'':'　▼')+'</span></div>'
+    +'<div class="rkv"><span>打率</span><b>'+avgOf(s)+'</b><span>OPS</span><b>'+opsOf(s).toFixed(3).replace(/^0/,'')+'</b><span>得点圏</span><b>'+avgOf(rs)+'</b><span>三振</span><b>'+s.so+'</b><span>四死球</span><b>'+s.bb+'</b></div>'
+    +noteBox('作戦メモ',batTact(pas,s,det,'own').slice(0,op?9:2))+(op?batFull(pas,det,'own'):'')+'</div>'});
+ }
+ return html+'<p class="hint">アプリで1球ずつ記録した試合から集計しています。名前をタップすると詳しい内容が開きます。5打席未満は薄く表示します。</p></div>'}
 function renderReport(){
  var name=UI.ropp||'',k=oppKey(name),html=anTop('vs '+name);
  if(!AN||!AN.ok)return html+anLoading();
@@ -1926,7 +2014,7 @@ function renderReport(){
  else{html+='<div class="tw"><table class="bx"><thead><tr><th style="text-align:left;padding-left:8px">打者</th><th>打席</th><th>率</th><th>本</th><th>振</th><th>四死</th><th>打球方向</th></tr></thead><tbody>';
   bk.forEach(function(key,i){var b=O.bat[key],s=paStat(b.pas),op=UI.ropen===key;
    html+='<tr class="tap'+lowN(s.pa)+'" data-act="ropen" data-v="'+esc(key)+'"><td class="nm"><u>'+(b.no?'<span class="mute">#'+esc(b.no)+'</span> ':'')+esc(b.name)+'</u> <span class="hand '+handCls(b.bats)+'">'+esc(b.bats||'右')+'</span></td><td>'+s.pa+'</td><td class="hl">'+avgOf(s)+'</td><td>'+s.hr+'</td><td>'+s.so+'</td><td>'+s.bb+'</td><td style="font-size:11.5px;white-space:nowrap">'+(s.nd?'引'+pct(s.pull,s.nd)+' 中'+pct(s.cen,s.nd)+' 流'+pct(s.opp,s.nd):'—')+'</td></tr><tr class="memo'+lowN(s.pa)+'"><td colspan="7">'+batNote(b,s,det).slice(0,3).map(function(x){return esc(x)}).join('　／　')+'</td></tr>';
-   if(op)html+='<tr><td colspan="7" style="text-align:left;padding:8px">'+sitHtml(b.pas)+(det?zoneGrid(s):'')+'<div style="margin-top:6px;font-size:13px">'+b.pas.slice(-10).map(function(p){return '<span class="pchip">'+esc(fmtDate(p.date,'').replace(/\(.\)/,''))+' '+esc(p.label)+'</span>'}).join('')+'</div>'+(det&&s.nk?'<div class="rline"><span class="rl">三振した球</span>'+mixHtml(s.kty,s.nk,3)+'</div>':'')+'</td></tr>'});
+   if(op)html+='<tr><td colspan="7" style="text-align:left;padding:8px">'+noteBox('作戦メモ（守備・配球）',batTact(b.pas,s,det,'opp'))+batFull(b.pas,det,'opp')+'<div style="margin-top:6px;font-size:13px">'+b.pas.slice(-10).map(function(p){return '<span class="pchip">'+esc(fmtDate(p.date,'').replace(/\(.\)/,''))+' '+esc(p.label)+'</span>'}).join('')+'</div>'+(det&&s.nk?'<div class="rline"><span class="rl">三振した球</span>'+mixHtml(s.kty,s.nk,3)+'</div>':'')+'</td></tr>'});
   html+='</tbody></table></div><p class="hint">名前をタップすると、打たれたコースと過去の打席が出ます。</p>'}
  // うちの打者
  var uk=Object.keys(O.ours).filter(function(x){return O.ours[x].pas.length}).sort(function(a,b){return O.ours[b].pas.length-O.ours[a].pas.length});
@@ -2084,6 +2172,10 @@ function draftFromSched(x){
 function anAct(a,v,t){
  switch(a){
   case 'pitmgr':UI.anFrom=UI.screen;UI.screen='pitmgr';loadAN();render();window.scrollTo(0,0);return true;
+  case 'plrep':UI.anFrom=UI.screen;UI.screen='plrep';UI.pltab=UI.pltab||'pit';UI.plopen='';loadAN();render();window.scrollTo(0,0);return true;
+  case 'plopen':UI.plopen=UI.plopen===v?'':v;render();return true;
+  case 'pl-tab':UI.pltab=v;UI.plopen='';render();return true;
+  case 'pl-k':UI.plk=v;render();return true;
   case 'opps':UI.anFrom=UI.screen;UI.screen='opps';loadAN();render();window.scrollTo(0,0);return true;
   case 'report':if(UI.screen!=='opps'){UI.anFrom=UI.screen;UI.anFrom2=null}else UI.anFrom2='opps';UI.modal=null;UI.ropp=v;UI.ropen='';UI.screen='report';loadAN();render();window.scrollTo(0,0);return true;
   case 'an-back':if(UI.screen==='report'&&UI.anFrom2){UI.screen=UI.anFrom2;UI.anFrom2=null}else{UI.screen=UI.anFrom==='game'&&G?'game':'list';}render();window.scrollTo(0,0);if(UI.screen==='list')poll(true);return true;
