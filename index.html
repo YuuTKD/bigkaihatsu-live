@@ -2595,6 +2595,8 @@ window.addEventListener('online',function(){poll(true);if(G&&getPend(G.id))send(
 /* 起動時の画面：リンクの試合が「今日以降」または「2時間以内に見ていた試合」ならその試合、
    そうでなければ、2時間以内に最後に見ていた試合、それも無ければトップ（試合一覧） */
 function markLast(id){lsSet('dl.last',{id:id,t:Date.now()})}
+// 起動後に画面を触った人は、あとから勝手に試合画面へ飛ばさない（リンクで開いた試合だけは例外）
+var userTouched=false;['pointerdown','touchstart','keydown','scroll'].forEach(function(n){window.addEventListener(n,function(){userTouched=true},{capture:true,passive:true})});
 function pickStart(gid){
  var last=lsGet('dl.last',null),fresh=!!(last&&last.id&&Date.now()-(+last.t||0)<7200000);
  var find=function(id){return ((IDX&&IDX.games)||[]).filter(function(x){return x.id===id})[0]};
@@ -2604,7 +2606,8 @@ function pickStart(gid){
 }
 function begin(r,gid){IDX=r;UI.loading=false;net.ok=true;net.last=Date.now();lsSet('dl.ix',r);
  var pick=pickStart(gid);
- if(pick){if(gid&&pick!==String(gid))toast('リンクの試合は終わっているため、最後に見ていた試合を開きました',5000);openGame(pick,'live');return}
+ var viaLink=!!(gid&&pick===String(gid));
+ if(pick&&(viaLink||!userTouched)){if(gid&&pick!==String(gid))toast('リンクの試合は終わっているため、最後に見ていた試合を開きました',5000);openGame(pick,'live');return}
  if(gid)toast('リンクの試合は終わっているため、トップを表示しました',5000);
  if(UI.screen==='list'&&!UI.modal)render();pollT=setTimeout(poll,POLL_MS);
 }
