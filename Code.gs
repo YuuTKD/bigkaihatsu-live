@@ -250,9 +250,9 @@ function strip_(evs) {
   return (evs || []).map(function (e) {
     if (!e || typeof e !== 'object') return e;
     if (e.t === 'z') return { t: 'z' };
-    if (!('ty' in e) && !('z' in e) && !('zp' in e)) return e;
+    if (!('ty' in e) && !('z' in e) && !('zp' in e) && !('v' in e)) return e;
     const o = {};
-    Object.keys(e).forEach(function (k) { if (k !== 'ty' && k !== 'z' && k !== 'zp') o[k] = e[k]; });
+    Object.keys(e).forEach(function (k) { if (k !== 'ty' && k !== 'z' && k !== 'zp' && k !== 'v') o[k] = e[k]; });
     return o;
   });
 }
