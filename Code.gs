@@ -443,6 +443,7 @@ function saveTeam(key, team) {
   const players = (Array.isArray(t.players) ? t.players : []).slice(0, 80).map(function (p) {
     const o = { id: String(p.id || '').slice(0, 20), no: String(p.no || '').slice(0, 4), name: String(p.name || '').slice(0, 30),
       bats: String(p.bats || '右').slice(0, 1), throws: String(p.throws || '右').slice(0, 1), pos: String(p.pos || '').slice(0, 1) };
+    if (Array.isArray(p.pt)) { const pt = p.pt.map(function (x) { return String(x).slice(0, 20); }).filter(function (x) { return /^(FB|SL|CB|FK|CH|SI|CT|x_.+)$/.test(x); }).slice(0, 16); if (pt.length) o.pt = pt; }
     if (p.ret) o.ret = 1;
     return o;
   }).filter(function (p) { return p.id && p.name; });

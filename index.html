@@ -311,6 +311,7 @@ input::-webkit-date-and-time-value{text-align:left}
 .rgame .d{font-size:12.5px;color:var(--mute)}.rgame .o{font-weight:900;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.rgame .o i{font-style:normal;font-weight:500;color:var(--mute);font-size:12px;margin-left:6px}.rgame .s{font-family:var(--f-num);font-size:18px;font-weight:900}
 .phead{display:flex;align-items:baseline;gap:10px;margin-top:12px}.phead b{font-size:22px}.phead .num{font-family:var(--f-num);color:var(--gold);font-size:22px}
 .spd{display:flex;align-items:center;gap:6px;margin:8px 0 2px;flex-wrap:wrap}.spd .spl:first-child{flex:0 0 100%}.spl{font-size:12px;color:var(--mute);font-weight:800;white-space:nowrap}.spd .sb{flex:none;padding:10px 0;width:43px;font-size:15px}.spd .linkbtn{flex:none}.spi{flex:none;width:72px;text-align:center;font-family:var(--f-num);font-size:22px;background:#0c0c0c;color:#fff;border:1px solid var(--line);border-radius:6px;padding:6px 0}.spby{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}.spby span{font-size:12.5px;background:#101010;border:1px solid var(--line);border-radius:999px;padding:3px 10px;color:#ddd}
+.key.pt.add{background:#161616;color:var(--gold);border:1px dashed var(--gold)}.ptpick{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}.ptsel{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}.ptsel button{padding:7px 11px;border-radius:999px;border:1px solid var(--line);background:#101010;color:#ddd;font-size:13.5px;font-weight:800}.ptsel button[aria-pressed="true"]{background:var(--gold);color:#111;border-color:var(--gold)}.ptd{margin-top:8px}.ptd summary{font-size:13px;color:var(--mute);font-weight:800}
 .chips{display:flex;gap:8px;overflow-x:auto;margin:12px -2px 0;padding:2px 2px 8px;scrollbar-width:none}.chips::-webkit-scrollbar{display:none}
 .chip{flex:none;display:flex;align-items:center;gap:6px;padding:9px 14px;border-radius:999px;border:1px solid var(--line);background:#101010;color:#e6e6e6;font-size:15px;font-weight:800;white-space:nowrap}.chip em{font-style:normal;font-family:var(--f-num);color:var(--mute);font-size:14px}.chip[aria-pressed="true"]{background:var(--gold);color:#111;border-color:var(--gold)}.chip[aria-pressed="true"] em{color:#111}
 .hero{margin-top:8px;padding:16px 16px 14px;border-radius:12px;background:linear-gradient(135deg,#8f1d17,#e0342b 70%,#b3261e);box-shadow:0 6px 18px rgba(224,52,43,.25)}.hno{font-family:var(--f-num);font-size:18px;color:rgba(255,255,255,.8)}.hnm{font-size:28px;font-weight:900;line-height:1.2;color:#fff}.hsub{margin-top:6px;font-size:13.5px;color:rgba(255,255,255,.88);font-weight:700}.hsub span{background:rgba(0,0,0,.28);padding:1px 8px;border-radius:999px}
@@ -439,6 +440,13 @@ var RES={
 // 球種（社会人版）。保存は2文字コード、表示は略称
 var PT={FB:{n:'ストレート',s:'直球'},SL:{n:'スライダー',s:'スラ'},CB:{n:'カーブ',s:'カーブ'},FK:{n:'フォーク',s:'フォーク'},CH:{n:'チェンジアップ',s:'チェンジ'},SI:{n:'シュート',s:'シュート'},CT:{n:'カットボール',s:'カット'},UN:{n:'不明',s:'不明'}};
 var PT_ORDER=['FB','SL','CB','FK','CH','SI','CT','UN'];
+var PT_STD=['FB','SL','CB','FK','CH','SI','CT'];
+// プロ野球で使われる球種（標準7種のほかに選べる）。[名前,略称,近い形]
+var NPB_X=[['ツーシーム','2シーム','SI'],['ワンシーム','1シーム','FB'],['高速スライダー','高スラ','SL'],['縦スライダー','縦スラ','FK'],['スイーパー','スイーパ','SL'],['スローカーブ','スロカ','CB'],['ナックルカーブ','ナックルC','CB'],['パワーカーブ','パワカ','CB'],['スプリット','スプリット','FK'],['サークルチェンジ','サークル','FK'],['パームボール','パーム','FK'],['シンカー','シンカー','SI'],['スクリュー','スクリュー','SI'],['ナックル','ナックル','FK'],['フォッシュ','フォッシュ','FK']];
+PT_STD.forEach(function(c){PT[c].g=c});PT.UN.g='FB';
+NPB_X.forEach(function(x){PT['x_'+x[0]]={n:x[0],s:x[1],g:x[2]}});
+function ptList(S){var P=S&&S.side?pitcher(S,1-S.half):null,base=null;if(P){base=P.pt&&P.pt.length?P.pt:(P.pid&&pById&&pById(P.pid)&&pById(P.pid).pt&&pById(P.pid).pt.length?pById(P.pid).pt:null)}
+ var l=(base||PT_STD).slice();((P&&P.ex)||[]).forEach(function(c){if(l.indexOf(c)<0)l.push(c)});l=l.filter(function(c){return PT[c]&&c!=='UN'});if(!l.length)l=PT_STD.slice();l.push('UN');return l}
 function ptS(c){return PT[c]?PT[c].s:''}
 var RES_ORDER=['1B','2B','3B','HR','GO','FO','LO','E','SO','SOL','BB','HBP','SH','SF','DP','FC','IBB','KR','INT'];
 var WHY={SB:'盗塁',WP:'暴投',PB:'捕逸',ADV:'進塁',E:'エラー',BK:'ボーク',POE:'牽制悪送球'};
@@ -459,7 +467,7 @@ function longLab(r,pos){
 var OUTS=['無死','一死','二死','三死'];
 function baseDesc(b){var bits=(b[0]?1:0)+(b[1]?2:0)+(b[2]?4:0);return ['走者なし','一塁','二塁','一二塁','三塁','一三塁','二三塁','満塁'][bits]}
 function mkRow(p,i){return {name:p.name||((i+1)+'番打者'),anon:!p.name,pid:p.pid||'',no:p.no||'',pos:p.pos||'',ph:p.pos?[p.pos]:[],bats:p.bats||'右',slot:i,ab:0,h:0,d2:0,d3:0,rbi:0,r:0,hr:0,sb:0,bb:0,so:0,sh:0,pa:0,pas:[]}}
-function mkPit(p){return {name:p.name||'投手',pid:p.pid||'',no:p.no||'',throws:p.throws||'右',np:0,outs:0,bf:0,h:0,hr:0,so:0,bb:0,hbp:0,r:0,er:0}}
+function mkPit(p){return {pt:p.pt||null,ex:[],name:p.name||'投手',pid:p.pid||'',no:p.no||'',throws:p.throws||'右',np:0,outs:0,bf:0,h:0,hr:0,so:0,bb:0,hbp:0,r:0,er:0}}
 function newSide(t){var rows=(t.lineup||[]).map(mkRow);return {rows:rows,cur:rows.map(function(_,i){return i}),pit:[mkPit(t.pitcher||{})],cp:0}}
 function pitcher(S,side){var sd=S.side[side];return sd.pit[sd.cp]}
 function openHalf(S){S.cur={inning:S.inning,half:S.half,items:[],n:0};S.halves.push(S.cur);if(S.line[S.half][S.inning-1]==null)S.line[S.half][S.inning-1]=0;
@@ -514,6 +522,8 @@ function step(S,ev){
  }else if(ev.t==='bk'){
   var any=false;for(var bi=2;bi>=0;bi--)if(S.bases[bi]){any=true;step(S,{t:'r',from:bi,to:bi===2?'H':bi+1,why:'BK'})}
   if(!any)S.cur.items.push({k:'note',text:'ボーク'});
+ }else if(ev.t==='ptx'){
+  var Px=S.side[ev.side]&&S.side[ev.side].pit[S.side[ev.side].cp];if(Px&&PT[ev.c]&&Px.ex.indexOf(ev.c)<0)Px.ex.push(ev.c);
  }else if(ev.t==='pc'){
   var sd=S.side[ev.side],old=sd.pit[sd.cp].name;sd.pit.push(mkPit(ev));sd.cp=sd.pit.length-1;
   var inLineup=-1,pSlot=-1;
@@ -665,7 +675,7 @@ function zoneSvg(pitches,bats){
 var ZG={x:68,y:30,w:172,h:206};
 function zFromP(x,y){var c=Math.max(0,Math.min(4,Math.floor(x*5))),r=Math.max(0,Math.min(4,Math.floor(y*5)));return r*5+c}
 function pPos(p){if(p.zp)return [ZG.x+(1-p.zp[0])*ZG.w,ZG.y+p.zp[1]*ZG.h];if(p.z!=null)return [ZG.x+((4-p.z%5)+.5)*ZG.w/5,ZG.y+(Math.floor(p.z/5)+.5)*ZG.h/5];return null}
-function ptMark(p,i,cx,cy){var c=PK[p.k]?PK[p.k].c:'#999',t=p.ty,r=12,sh;
+function ptMark(p,i,cx,cy){var c=PK[p.k]?PK[p.k].c:'#999',t=(PT[p.ty]&&PT[p.ty].g)||p.ty,r=12,sh;
  // 形で球種：○直球系 △スライダー・カット ◇カーブ ▽フォーク・チェンジ □シュート
  if(t==='SL'||t==='CT')sh='<path d="M'+(cx-r)+','+(cy+r*.8)+' L'+cx+','+(cy-r*1.1)+' L'+(cx+r)+','+(cy+r*.8)+' Z"';
  else if(t==='CB')sh='<path d="M'+cx+','+(cy-r*1.15)+' L'+(cx+r*1.15)+','+cy+' L'+cx+','+(cy+r*1.15)+' L'+(cx-r*1.15)+','+cy+' Z"';
@@ -935,7 +945,7 @@ function scorerSheet(g,S){
  }
  var lastTy=(function(){for(var i=g.events.length-1;i>=0;i--){var e=g.events[i];if(e.ty)return e.ty}return ''})();
  html+='<div class="grp"><h5><span class="sn in">①</span>球種：<b style="color:#e3b318">'+esc(PT[effTy(S)].n)+(UI.ty?'':'（自動）')+'</b>'+(zEach()?'':'　→ ② 結果')+'</h5><div class="bgrid ptg">'
-  +PT_ORDER.map(function(c){return '<button class="key pt'+(c==='UN'?' un':'')+'" data-act="ty" data-v="'+c+'" aria-pressed="'+(effTy(S)===c)+'">'+PT[c].s+'</button>'}).join('')
+  +ptList(S).map(function(c){return '<button class="key pt'+(c==='UN'?' un':'')+'" data-act="ty" data-v="'+c+'" aria-pressed="'+(effTy(S)===c)+'">'+PT[c].s+'</button>'}).join('')+'<button class="key pt add" data-act="modal" data-v="ptadd" aria-label="球種を追加">＋球種</button>'
   +(lastTy?'<button class="key pt same" style="grid-column:span 4" data-act="ty" data-v="'+lastTy+'" aria-pressed="false">前と同じ（'+esc(PT[lastTy].n)+'）</button>':'')
   +'</div>'+spdRow(g,S)+(zEach()?'<div class="pzrow"><div class="pzbox"><span class="sn">②</span>'+pzoneSvg(S.paPitches,row&&row.bats,UI.zt,true)+'<div class="pzh">'+(UI.zt?'<button class="linkbtn" data-act="zclear">コースを消す</button>':'コースをタップ（なくてもOK）')+'</div></div><div class="pzbtns"><span class="sn">③</span>':'<div class="bgrid" style="margin-top:6px">')
   +[['B','b','ボール'],['S','s','見逃し'],['K','s','空振り'],['F','','ファウル']].map(function(x){return '<button class="key big '+x[1]+'" data-act="pitch" data-v="'+x[0]+'">'+x[2]+'</button>'}).join('')+(zEach()?'</div></div>':'</div>')
@@ -963,6 +973,8 @@ function modalHtmlBase(g,S){
  if(m==='pc'&&ourIdx(g)===1-S.half&&players().length){var fs0=1-S.half,inl={};S.side[fs0].cur.forEach(function(ri){var rw=S.side[fs0].rows[ri];if(rw.pid)inl[rw.pid]=1});
   h+='<h3>投手交代（'+esc(tname(g,fs0))+'）</h3><div class="fld"><label for="pc-pid">新しい投手</label>'+rosterSelect('pc-pid',md.pid,inl)+'</div>'+(md.pid?'<div class="restl lv-'+((restInfo(md.pid)||{}).lvl||'ok')+'">'+(AN&&AN.ok?esc(restText(restInfo(md.pid))):'登板間隔を確認中…')+'</div>':'')+'<p class="hint" style="margin-top:6px">打順に入っている選手を選ぶと、守備位置が入れ替わります（例：遊撃手が投手に）。</p>'
   +'<div class="row"><button class="btn gold" data-act="pc-save">交代する</button><button class="btn" data-act="close">やめる</button></div>';
+ }else if(m==='ptadd'){var fsa=1-S.half,have=ptList(S);
+  h+='<h3>球種を追加（'+esc(pitcher(S,fsa).name)+'）</h3><p class="mute" style="margin:0;font-weight:500">プロ野球で使われている球種から選びます。タップするとすぐ追加されます。</p><div class="ptpick">'+NPB_X.concat(PT_STD.map(function(c){return [PT[c].n,PT[c].s,c,1]})).filter(function(x){var c=x[3]?x[2]:'x_'+x[0];return have.indexOf(c)<0}).map(function(x){var c=x[3]?x[2]:'x_'+x[0];return '<button class="chip" data-act="ptadd-pick" data-v="'+c+'">'+esc(x[0])+'</button>'}).join('')+'</div><div class="row"><button class="btn" data-act="close">やめる</button></div>';
  }else if(m==='pc'){var fs=1-S.half;
   h+='<h3>投手交代（'+esc(tname(g,fs))+'）</h3><div class="f3"><div class="fld"><label for="pc-name">新しい投手</label><input id="pc-name" data-m="name" value="'+esc(md.name||'')+'" placeholder="名前"></div><div class="fld"><label for="pc-no">背番号</label><input id="pc-no" data-m="no" inputmode="numeric" value="'+esc(md.no||'')+'"></div><div class="fld"><label for="pc-th">投</label><select id="pc-th" data-m="throws">'+opt(['右','左'],md.throws||'右')+'</select></div></div>'
   +'<div class="row"><button class="btn gold" data-act="pc-save">交代する</button><button class="btn" data-act="close">やめる</button></div>';
@@ -1050,6 +1062,7 @@ function parseRoster(txt){
  return out;
 }
 function splitName(n){var t=String(n||'').trim().split(/[\s　]+/);return {sei:t[0]||'',mei:t.slice(1).join(' ')}}
+function ptSel(path,sel,act,idx,open){sel=sel||[];var all=PT_STD.concat(NPB_X.map(function(x){return 'x_'+x[0]}));return '<details class="ptd"'+(open?' open':'')+'><summary>球種を登録'+(sel.length?'（'+sel.length+'）':'（未登録＝全部表示）')+'</summary><div class="ptsel">'+all.map(function(c){return '<button data-act="'+act+'" data-v="'+idx+'|'+c+'" aria-pressed="'+(sel.indexOf(c)>=0)+'">'+esc(PT[c].n)+'</button>'}).join('')+'</div></details>'}
 function renderRoster(){
  var d=UI.rdraft,act=[],ret=[];d.players.forEach(function(p,i){(p.ret?ret:act).push(i)});
  var html='<div class="wrap"><div class="top"><button class="round" data-act="roster-cancel" aria-label="戻る">'+ICON.back+'</button><div class="ttl"><b>選手登録</b></div><span></span></div>'
@@ -1061,7 +1074,7 @@ function renderRoster(){
   return '<div class="rcard"><div class="rc1"><input aria-label="背番号" inputmode="numeric" placeholder="背番号" data-r="players.'+i+'.no" value="'+esc(p.no)+'"><input aria-label="姓" placeholder="姓" data-r="players.'+i+'.sei" value="'+esc(p.sei)+'"><input aria-label="名" placeholder="名" data-r="players.'+i+'.mei" value="'+esc(p.mei)+'"></div>'
    +'<div class="rc2"><select aria-label="投" data-r="players.'+i+'.throws">'+opt(['右','左'],p.throws||'右').replace(/>右</,'>右投<').replace(/>左</,'>左投<')+'</select><select aria-label="打" data-r="players.'+i+'.bats">'+['右','左','両'].map(function(x){return '<option value="'+x+'"'+((p.bats||'右')===x?' selected':'')+'>'+x+'打</option>'}).join('')+'</select><select aria-label="主な守備" data-r="players.'+i+'.pos"><option value="">守備</option>'+opt(POS_LIST,p.pos)+'</select>'
    +'<span class="acts">'+(p.ret?'<button data-act="r-ret" data-v="'+i+'">復帰</button>':'<button data-act="r-up" data-v="'+i+'" aria-label="上へ">↑</button><button data-act="r-down" data-v="'+i+'" aria-label="下へ">↓</button><button data-act="r-ret" data-v="'+i+'">退団</button>')
-   +(p._del?'<button class="delc" data-act="r-del" data-v="'+i+'">本当に削除</button>':'<button class="del" data-act="r-del" data-v="'+i+'" aria-label="削除">×</button>')+'</span></div></div>'};
+   +(p._del?'<button class="delc" data-act="r-del" data-v="'+i+'">本当に削除</button>':'<button class="del" data-act="r-del" data-v="'+i+'" aria-label="削除">×</button>')+'</span></div>'+ptSel('players.'+i,p.pt,'r-pt',i,p.pos==='投'||(p.pt&&p.pt.length))+'</div>'};
  act.forEach(function(i){html+=row(i)});
  html+='<div class="row"><button class="btn" data-act="r-add">＋ 選手を追加</button></div>';
  if(ret.length)html+='<details style="margin-top:12px"><summary>退団した選手（'+ret.length+'人・選択肢には出ません。過去の成績は残ります）</summary>'+ret.map(row).join('')+'</details>';
@@ -1077,6 +1090,7 @@ function rosterAct(a,v,t){
  if(a==='r-sort'){d.sort=v;if(v==='no')d.players.sort(function(x,y){return (parseInt(x.no,10)||999)-(parseInt(y.no,10)||999)});render();return}
  if(a==='r-up'||a==='r-down'){var i0=+v,dir=a==='r-up'?-1:1,j=i0+dir;while(j>=0&&j<d.players.length&&d.players[j].ret)j+=dir;if(j<0||j>=d.players.length)return;var tmp=d.players[i0];d.players[i0]=d.players[j];d.players[j]=tmp;d.sort='custom';render();return}
  if(a==='r-ret'){var pr=d.players[+v];pr.ret=!pr.ret;render();toast(pr.ret?(pr.sei+'さんを退団扱いにしました（保存で確定）'):(pr.sei+'さんを戻しました（保存で確定）'));return}
+ if(a==='r-pt'){var pv=String(v).split('|'),pp2=d.players[+pv[0]];pp2.pt=pp2.pt||[];var ix=pp2.pt.indexOf(pv[1]);if(ix>=0)pp2.pt.splice(ix,1);else pp2.pt.push(pv[1]);render();return}
  if(a==='r-add'){d.players.push({id:newPid(),no:'',name:'',sei:'',mei:'',throws:'右',bats:'右',pos:''});render();var ins=document.querySelectorAll('[data-r$=".no"]');if(ins.length)try{ins[ins.length-1].focus()}catch(e){}return}
  if(a==='r-del'){var pd=d.players[+v];if(!pd._del&&(pd.sei||pd.mei||pd.name)){d.players.forEach(function(q){delete q._del});pd._del=1;render();return}d.players.splice(+v,1);render();return}
  if(a==='r-parse'){var ta=$('#r-paste'),list=parseRoster(ta?ta.value:'');if(!list.length){toast('読み取れませんでした');return}
@@ -1085,7 +1099,7 @@ function rosterAct(a,v,t){
   render();toast(added+'人追加'+(upd?'・'+upd+'人更新':'')+'しました');return}
  if(a==='roster-save'){
   d.players.forEach(function(p){if(p.sei!=null||p.mei!=null)p.name=(String(p.sei||'').trim()+' '+String(p.mei||'').trim()).trim()});
-  var ps=d.players.filter(function(p){return String(p.name||'').trim()}).map(function(p){var o={id:p.id,no:String(p.no||'').trim(),name:String(p.name).trim(),throws:p.throws||'右',bats:p.bats||'右',pos:p.pos||''};if(p.ret)o.ret=1;return o});
+  var ps=d.players.filter(function(p){return String(p.name||'').trim()}).map(function(p){var o={id:p.id,no:String(p.no||'').trim(),name:String(p.name).trim(),throws:p.throws||'右',bats:p.bats||'右',pos:p.pos||''};if(p.pt&&p.pt.length)o.pt=p.pt.slice();if(p.ret)o.ret=1;return o});
   var seen={},dup='';ps.forEach(function(p){if(p.no&&!p.ret){if(seen[p.no])dup=p.no;seen[p.no]=1}});
   if(dup){toast('背番号 '+dup+' が重複しています');return}
   var tm={name:String(d.name||'').trim(),short:String(d.short||'').trim(),sort:d.sort==='custom'?'custom':'no',players:ps};
@@ -1149,7 +1163,7 @@ function oppSection(d){
   html+='<div class="lrow"><span class="o">'+(i+1)+'</span><input id="f-opp-'+i+'-n" aria-label="相手'+(i+1)+'番 名前" class="'+(U[i]?'unsure':'')+'" data-f="oppBase.lineup.'+i+'.name" value="'+esc(r.name||'')+'" placeholder="名前"><input aria-label="背番号" inputmode="numeric" class="'+(U[i]?'unsure':'')+'" data-f="oppBase.lineup.'+i+'.no" value="'+esc(r.no||'')+'"><select aria-label="守備" data-f="oppBase.lineup.'+i+'.pos"><option value="">—</option>'+opt(POS_LIST,r.pos||'')+'</select><select aria-label="打" data-f="oppBase.lineup.'+i+'.bats">'+opt(['右','左','両'],r.bats||'右')+'</select></div>';
  }
  var pt=b.pitcher;
- html+='<div class="lrow" style="margin-top:10px"><span class="o">投</span><input id="f-opp-pn" aria-label="相手先発投手" data-f="oppBase.pitcher.name" value="'+esc(pt.name||'')+'" placeholder="先発投手"><input aria-label="背番号" inputmode="numeric" data-f="oppBase.pitcher.no" value="'+esc(pt.no||'')+'"><select aria-label="投" data-f="oppBase.pitcher.throws"><option value="右"'+((pt.throws||'右')==='右'?' selected':'')+'>右投</option><option value="左"'+(pt.throws==='左'?' selected':'')+'>左投</option></select><span></span></div>';
+ html+='<div class="lrow" style="margin-top:10px"><span class="o">投</span><input id="f-opp-pn" aria-label="相手先発投手" data-f="oppBase.pitcher.name" value="'+esc(pt.name||'')+'" placeholder="先発投手"><input aria-label="背番号" inputmode="numeric" data-f="oppBase.pitcher.no" value="'+esc(pt.no||'')+'"><select aria-label="投" data-f="oppBase.pitcher.throws"><option value="右"'+((pt.throws||'右')==='右'?' selected':'')+'>右投</option><option value="左"'+(pt.throws==='左'?' selected':'')+'>左投</option></select><span></span></div>'+ptSel('',pt.pt,'o-pt',0,true);
  html+='<details><summary>文字でまとめて貼り付け</summary><p class="hint" style="margin-top:8px">1行に1人。「打順 守備 名前 背番号 左右」の順。例）1 中 上原 颯太 8 左</p><textarea id="f-oppB-paste" aria-label="相手オーダーの一括入力"></textarea><div class="row"><button class="btn" data-act="oppparse">反映する</button></div></details></div>';
  return html;
 }
@@ -1226,7 +1240,7 @@ function buildMeta(d){
  var base=d.ourBase||{};
  var our={name:base.name||tm.name||'うちのチーム',short:base.short||tm.short||'',pitcher:pit||{name:'投手',no:'',throws:'右'},lineup:lineup};
  var n=Math.max(1,Math.min(20,parseInt(d.oppN,10)||9)),ob=d.oppBase?JSON.parse(JSON.stringify(d.oppBase)):{short:'',pitcher:{name:'相手投手',no:'',throws:'右'},lineup:[]};
- var opp={name:String(d.oppName||'').trim()||'相手チーム',short:ob.short||'',pitcher:(ob.pitcher&&String(ob.pitcher.name||'').trim())?{name:String(ob.pitcher.name).trim(),no:String(ob.pitcher.no||'').trim(),throws:ob.pitcher.throws||'右'}:{name:'相手投手',no:'',throws:(ob.pitcher&&ob.pitcher.throws)||'右'},lineup:(ob.lineup||[]).slice(0,n).map(function(r){return {name:String(r.name||'').trim(),no:String(r.no||'').trim(),pos:r.pos||'',bats:r.bats||'右'}})};
+ var opp={name:String(d.oppName||'').trim()||'相手チーム',short:ob.short||'',pitcher:(ob.pitcher&&String(ob.pitcher.name||'').trim())?{name:String(ob.pitcher.name).trim(),no:String(ob.pitcher.no||'').trim(),throws:ob.pitcher.throws||'右',pt:(ob.pitcher.pt&&ob.pitcher.pt.length)?ob.pitcher.pt.slice():undefined}:{name:'相手投手',no:'',throws:(ob.pitcher&&ob.pitcher.throws)||'右'},lineup:(ob.lineup||[]).slice(0,n).map(function(r){return {name:String(r.name||'').trim(),no:String(r.no||'').trim(),pos:r.pos||'',bats:r.bats||'右'}})};
  while(opp.lineup.length<n)opp.lineup.push({name:'',no:'',pos:'',bats:'右'});
  return {kind:d.kind==='practice'?'practice':'official',title:String(d.title||'').trim(),date:d.date,time:d.time,venue:String(d.venue||'').trim(),our:d.ourSide,away:d.ourSide==='away'?our:opp,home:d.ourSide==='away'?opp:our};
 }
@@ -1388,7 +1402,7 @@ function isAdmin(){return !!AUTH.admin}
 function zEach(){return lsGet('dl.zmode','each')!=='last'}
 function lastSpd(g,ty){var a=g.events,any=0;for(var i=a.length-1;i>=0;i--){var e=a[i];if(e&&e.v){if(e.ty===ty)return e.v;if(!any)any=e.v}}return any}
 function spdRow(g,S){var v=UI.sp;return '<div class="spd"><span class="spl">球速（わかる時だけ）</span><button class="key sb" data-act="sp" data-v="-5">−5</button><button class="key sb" data-act="sp" data-v="-1">−1</button><input id="spd-in" class="spi" type="text" inputmode="numeric" maxlength="3" placeholder="—" value="'+(v||'')+'" aria-label="球速 km/h"><button class="key sb" data-act="sp" data-v="1">＋1</button><button class="key sb" data-act="sp" data-v="5">＋5</button>'+(v?'<button class="linkbtn" data-act="sp" data-v="c">消す</button>':'<span class="spl">km/h</span>')+'</div>'}
-function effTy(S){var pp=S&&S.paPitches||[];return UI.ty||(pp.length&&pp[pp.length-1].ty)||'FB'}
+function effTy(S){var pp=S&&S.paPitches||[],l=ptList(S),d=l.indexOf('FB')>=0?'FB':l[0];return UI.ty||(pp.length&&pp[pp.length-1].ty)||d}
 function zAttach(ev){if(UI.sp)ev.v=UI.sp;if(zEach()&&UI.zt){var x=Math.max(0,Math.min(1,UI.zt[0]))*.9999,y=Math.max(0,Math.min(1,UI.zt[1]))*.9999;ev.zp=UI.zt.slice();ev.z=zFromP(x,y)}UI.zt=null;return ev}
 function nowSec(){return Math.floor(Date.now()/1000)}
 // a と b の先頭から何件が同じか
@@ -2075,6 +2089,7 @@ document.addEventListener('click',function(e){
   case 'run':var to=t.getAttribute('data-to');push({t:'r',from:+t.getAttribute('data-from'),to:to==='H'||to==='O'?to:+to,why:t.getAttribute('data-why')});break;
   case 'bk':push({t:'bk'});break;
   case 'undo':if(g&&g.events.length){g.events.pop();g.keep=Math.min(g.keep==null?0:g.keep,g.events.length);UI.pend=null;UI.zp=false;UI.ty=null;UI.zt=null;UI.sp=null;commitLocal()}break;
+  case 'ptadd-pick':S=memoReplay(g);UI.modal=null;UI.ty=v;push({t:'ptx',side:1-S.half,c:v});break;
   case 'modal':
    if(v==='sub'){S=memoReplay(g);UI.md={side:S.half,kind:'代打',slot:S.bat[S.half],pos:'打',bats:'右'}}
    else if(v==='pc'){S=memoReplay(g);loadAN();var fsx=1-S.half;UI.md=ourIdx(g)===fsx&&players().length?{pid:''}:{name:ourIdx(g)>=0?'投手'+(S.side[fsx].pit.length+1):'',throws:'右'}}
@@ -2169,7 +2184,8 @@ document.addEventListener('click',function(e){
    break;
   case 'o-add':UI.draft.order.push({pid:players().length?'':'__m',pos:''});UI.draft.dirty=1;render();break;
   case 'o-del':if(UI.draft.order.length>1){UI.draft.order.splice(+v,1);UI.draft.dirty=1;render()}break;
-  case 'roster-open':case 'roster-cancel':case 'r-add':case 'r-del':case 'r-parse':case 'roster-save':case 'r-sort':case 'r-up':case 'r-down':case 'r-ret':rosterAct(a,v,t);break;
+  case 'roster-open':case 'roster-cancel':case 'r-add':case 'r-del':case 'r-parse':case 'roster-save':case 'r-sort':case 'r-up':case 'r-down':case 'r-ret':case 'r-pt':rosterAct(a,v,t);break;
+  case 'o-pt':{var dd=UI.draft;if(!dd)break;var ob2=dd.oppBase=dd.oppBase||{pitcher:{}};ob2.pitcher=ob2.pitcher||{};var arr2=ob2.pitcher.pt=ob2.pitcher.pt||[],pv2=String(v).split('|')[1],ix2=arr2.indexOf(pv2);if(ix2>=0)arr2.splice(ix2,1);else arr2.push(pv2);dd.dirty=1;render();break}
   case 'logm':UI.logm=v;render();break;
   case 'records-open':UI.screen='records';UI.player='';render();window.scrollTo(0,0);loadRecords();break;
   case 'rec-back':UI.screen='list';render();poll(true);window.scrollTo(0,0);break;
