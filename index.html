@@ -311,7 +311,7 @@ input::-webkit-date-and-time-value{text-align:left}
 .rgame .d{font-size:12.5px;color:var(--mute)}.rgame .o{font-weight:900;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.rgame .o i{font-style:normal;font-weight:500;color:var(--mute);font-size:12px;margin-left:6px}.rgame .s{font-family:var(--f-num);font-size:18px;font-weight:900}
 .phead{display:flex;align-items:baseline;gap:10px;margin-top:12px}.phead b{font-size:22px}.phead .num{font-family:var(--f-num);color:var(--gold);font-size:22px}
 .spd{display:flex;align-items:center;gap:6px;margin:8px 0 2px;flex-wrap:wrap}.spd .spl:first-child{flex:0 0 100%}.spl{font-size:12px;color:var(--mute);font-weight:800;white-space:nowrap}.spd .sb{flex:none;padding:10px 0;width:43px;font-size:15px}.spd .linkbtn{flex:none}.spi{flex:none;width:72px;text-align:center;font-family:var(--f-num);font-size:22px;background:#0c0c0c;color:#fff;border:1px solid var(--line);border-radius:6px;padding:6px 0}.spby{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}.spby span{font-size:12.5px;background:#101010;border:1px solid var(--line);border-radius:999px;padding:3px 10px;color:#ddd}
-.key.pt.add{background:#161616;color:var(--gold);border:1px dashed var(--gold)}.ptown{display:flex;gap:6px;margin-top:8px}.ptown input{flex:1;min-width:0;padding:8px 10px;border-radius:8px;border:1px solid var(--line,#444);background:#111;color:#fff;font-size:16px}.ptown button{padding:8px 14px;border-radius:8px;border:1px solid var(--gold);background:#161616;color:var(--gold);font-weight:700}.ptpick{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}.ptsel{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}.ptsel button{padding:7px 11px;border-radius:999px;border:1px solid var(--line);background:#101010;color:#ddd;font-size:13.5px;font-weight:800}.ptsel button[aria-pressed="true"]{background:var(--gold);color:#111;border-color:var(--gold)}.ptd{margin-top:8px}.ptd summary{font-size:13px;color:var(--mute);font-weight:800}
+.key.pt.add{background:#161616;color:var(--gold);border:1px dashed var(--gold)}.pedrow{padding:0 0 8px 6px;border-bottom:1px solid var(--line);background:#0b0b0b}.pedbtn{background:#161616;color:var(--gold);border:1px solid #3a3320;border-radius:8px;padding:6px 12px;font-size:14px;font-weight:700}.ptown{display:flex;gap:6px;margin-top:8px}.ptown input{flex:1;min-width:0;padding:8px 10px;border-radius:8px;border:1px solid var(--line,#444);background:#111;color:#fff;font-size:16px}.ptown button{padding:8px 14px;border-radius:8px;border:1px solid var(--gold);background:#161616;color:var(--gold);font-weight:700}.ptpick{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}.ptsel{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}.ptsel button{padding:7px 11px;border-radius:999px;border:1px solid var(--line);background:#101010;color:#ddd;font-size:13.5px;font-weight:800}.ptsel button[aria-pressed="true"]{background:var(--gold);color:#111;border-color:var(--gold)}.ptd{margin-top:8px}.ptd summary{font-size:13px;color:var(--mute);font-weight:800}
 .chips{display:flex;gap:8px;overflow-x:auto;margin:12px -2px 0;padding:2px 2px 8px;scrollbar-width:none}.chips::-webkit-scrollbar{display:none}
 .chip{flex:none;display:flex;align-items:center;gap:6px;padding:9px 14px;border-radius:999px;border:1px solid var(--line);background:#101010;color:#e6e6e6;font-size:15px;font-weight:800;white-space:nowrap}.chip em{font-style:normal;font-family:var(--f-num);color:var(--mute);font-size:14px}.chip[aria-pressed="true"]{background:var(--gold);color:#111;border-color:var(--gold)}.chip[aria-pressed="true"] em{color:#111}
 .hero{margin-top:8px;padding:16px 16px 14px;border-radius:12px;background:linear-gradient(135deg,#8f1d17,#e0342b 70%,#b3261e);box-shadow:0 6px 18px rgba(224,52,43,.25)}.hno{font-family:var(--f-num);font-size:18px;color:rgba(255,255,255,.8)}.hnm{font-size:28px;font-weight:900;line-height:1.2;color:#fff}.hsub{margin-top:6px;font-size:13.5px;color:rgba(255,255,255,.88);font-weight:700}.hsub span{background:rgba(0,0,0,.28);padding:1px 8px;border-radius:999px}
@@ -494,7 +494,7 @@ function memoReplay(g){
  }else{m.id=g.id;m.S=replay(g)}
  m.away=g.away;m.home=g.home;m.ev=ev;m.len=ev.length;m.last=ev[ev.length-1]||null;return m.S;
 }
-function step(S,ev){if(ev&&ev.ty)ptEnsure(ev.ty);if(ev&&ev.c)ptEnsure(ev.c);
+function step(S,ev){S.ei=(S.ei==null?0:S.ei+1);if(ev&&ev.ty)ptEnsure(ev.ty);if(ev&&ev.c)ptEnsure(ev.c);
  if(S.final&&ev.t!=='end')return;
  var bs=S.half,fs=1-bs;
  if(ev.t==='p'){
@@ -567,7 +567,7 @@ function pa(S,r,pos,ev){
  if(R.dir){P.np++;S.paPitches.push({k:'X',z:ev.z==null?null:ev.z,ty:ev.ty||null,zp:ev.zp||null,v:ev.v||null});if(ev.v)(P.sp||(P.sp=[])).push({ty:ev.ty||'',v:ev.v})}
  if(r==='KR'){P.np++;S.paPitches.push({k:'K',z:ev.z==null?null:ev.z,ty:ev.ty||null,zp:ev.zp||null,v:ev.v||null});if(ev.v)(P.sp||(P.sp=[])).push({ty:ev.ty||'',v:ev.v})}
  P.bf++;S.cur.n++;
- var item={k:'pa',n:S.cur.n,slot:slot,name:row.name,no:row.no,anon:row.anon,outsBefore:S.outs,basesBefore:baseDesc(S.bases),r:r,pos:pos,
+ var item={k:'pa',ei:S.ei,eet:ev.t||'pa',n:S.cur.n,slot:slot,name:row.name,no:row.no,anon:row.anon,outsBefore:S.outs,basesBefore:baseDesc(S.bases),r:r,pos:pos,
   pitches:S.paPitches.slice(),at:ev.at||null,z:(function(){var lp=S.paPitches[S.paPitches.length-1];return lp&&lp.z!=null?lp.z:null})(),runs:0,pid:row.pid||'',bats:row.bats||'右',pn:P.name,pno:P.no||'',pth:P.throws||'右',label:shortLab(r,pos),text:longLab(r,pos),cls:R.cls,side:bs};
  var batter={side:bs,row:rowI,pit:pIdx,ue:(r==='E'||r==='INT')},ueEv=(r==='E');
  var rbiOK=!(r==='E'||r==='DP');
@@ -831,7 +831,7 @@ function tabLog(g,S){
    if(it.k==='run'){html+='<div class="lrow2 runrow"><span class="ltxt">'+esc(it.text)+(it.runs?' <b class="runs">得点1</b>':'')+'</span>'+playRight(g,it)+'</div>';continue}
    var open=!!UI.open[key];
    html+='<div class="prow"><span class="n">'+it.n+'</span><span class="who">'+whoLabel(it)+'<span>'+OUTS[it.outsBefore]+baseDesc0(it.basesBefore)+'</span></span></div>';
-   html+='<div class="rrow lrow2"><span class="ltxt"><span class="badge '+it.cls+'">'+(it.pitches.length||'')+'</span><span class="'+(it.cls==='hit'?'hitc':'')+'">'+esc(it.text)+'</span>'+(it.runs?' <b class="runs">'+it.runs+'点</b>':'')+(vs.length?vidLink(vs,prevAt[key],it.at):'')+'</span>'+playRight(g,it)+'</div>';
+   html+='<div class="rrow lrow2"><span class="ltxt"><span class="badge '+it.cls+'">'+(it.pitches.length||'')+'</span><span class="'+(it.cls==='hit'?'hitc':'')+'">'+esc(it.text)+'</span>'+(it.runs?' <b class="runs">'+it.runs+'点</b>':'')+(vs.length?vidLink(vs,prevAt[key],it.at):'')+'</span>'+playRight(g,it)+'</div>'+(canEdit()&&g.det&&it.ei!=null?'<div class="pedrow"><button class="pedbtn" data-act="pa-edit" data-v="'+it.ei+'">✎ この打席を修正</button></div>':'');
    if(g.det&&(it.pitches.length||it.z!=null))html+='<div class="pseq">'+it.pitches.map(function(p,pi){return '<span class="pchip">'+(pi+1)+' '+esc(ptS(p.ty)||'—')+(p.v?' '+p.v+'km':'')+'・'+PK[p.k].t+'</span>'}).join('')+(it.z!=null?'<span class="pchip zc">コース '+zoneName(it.z)+'</span>':'')+'</div>';
   }
   html+='</div>';
@@ -975,6 +975,11 @@ function modalHtmlBase(g,S){
  if(m==='pc'&&ourIdx(g)===1-S.half&&players().length){var fs0=1-S.half,inl={};S.side[fs0].cur.forEach(function(ri){var rw=S.side[fs0].rows[ri];if(rw.pid)inl[rw.pid]=1});
   h+='<h3>投手交代（'+esc(tname(g,fs0))+'）</h3><div class="fld"><label for="pc-pid">新しい投手</label>'+rosterSelect('pc-pid',md.pid,inl)+'</div>'+(md.pid?'<div class="restl lv-'+((restInfo(md.pid)||{}).lvl||'ok')+'">'+(AN&&AN.ok?esc(restText(restInfo(md.pid))):'登板間隔を確認中…')+'</div>':'')+'<p class="hint" style="margin-top:6px">打順に入っている選手を選ぶと、守備位置が入れ替わります（例：遊撃手が投手に）。</p>'
   +'<div class="row"><button class="btn gold" data-act="pc-save">交代する</button><button class="btn" data-act="close">やめる</button></div>';
+ }else if(m==='paedit'){var pit=null;S.halves.forEach(function(hf){hf.items.forEach(function(it){if(it.k==='pa'&&it.ei===md.ei)pit=it})});
+  if(!pit){h+='<h3>打席の修正</h3><p class="mute">この打席が見つかりません。</p><div class="row"><button class="btn" data-act="close">閉じる</button></div>'}else{var cr=md.r||pit.r,cp=md.pos!=null?md.pos:pit.pos;
+   h+='<h3>打席の修正</h3><p class="mute" style="margin:0;font-weight:500">'+esc(pit.slot+1)+'番 '+esc(pit.name||'')+'　いまの結果：'+esc(pit.text)+'</p><div class="bgrid" style="margin:10px 0">'+RES_ORDER.map(function(r){return '<button class="key" data-act="pae-r" data-v="'+r+'" aria-pressed="'+(cr===r)+'">'+esc(RES[r].btn)+'</button>'}).join('')+'</div>'
+   +(RES[cr]&&RES[cr].dir?'<div class="mute" style="font-weight:700">打球の方向（守備）</div><div class="bgrid" style="margin:6px 0 10px">'+[1,2,3,4,5,6,7,8,9].map(function(q){return '<button class="key" data-act="pae-pos" data-v="'+q+'" aria-pressed="'+(+cp===q)+'">'+POS[q]+'</button>'}).join('')+'</div>':'')
+   +'<p class="hint" style="margin:4px 0 10px">結果を変えると、その後の走者や得点も計算し直します。あとの記録（盗塁・走者の動き）が合わなくなったら、続きの打席も見直してください。</p><div class="row"><button class="btn gold" data-act="pae-save">この内容に直す</button><button class="btn" data-act="close">やめる</button></div>'}
  }else if(m==='ptadd'){var fsa=1-S.half,have=ptList(S);
   h+='<h3>球種を追加（'+esc(pitcher(S,fsa).name)+'）</h3><p class="mute" style="margin:0;font-weight:500">プロ野球で使われている球種から選びます。タップするとすぐ追加されます。</p><div class="ptpick">'+NPB_X.concat(PT_STD.map(function(c){return [PT[c].n,PT[c].s,c,1]})).filter(function(x){var c=x[3]?x[2]:'x_'+x[0];return have.indexOf(c)<0}).map(function(x){var c=x[3]?x[2]:'x_'+x[0];return '<button class="chip" data-act="ptadd-pick" data-v="'+c+'">'+esc(x[0])+'</button>'}).join('')+'</div><div class="fld" style="margin-top:6px"><label for="pt-own">オリジナルの球種を手入力</label><div style="display:flex;gap:8px"><input id="pt-own" maxlength="10" placeholder="例：カットスラ" style="flex:1"><button class="btn gold" data-act="ptadd-own">追加</button></div></div><div class="row"><button class="btn" data-act="close">やめる</button></div>';
  }else if(m==='pc'){var fs=1-S.half;
@@ -2067,7 +2072,7 @@ document.addEventListener('click',function(e){
  if(anAct(a,v,t))return;
  switch(a){
   case 'open':UI.modal=null;openGame(t.getAttribute('data-id'),'live');break;
-  case 'back':if(G&&getPend(G.id))send();UI.screen='list';UI.scorer=false;G=null;UI.modal=null;render();window.scrollTo(0,0);poll(true);break;
+  case 'back':if(G&&getPend(G.id))send();try{localStorage.removeItem('dl.last')}catch(e){}try{if(history.replaceState&&location.search)history.replaceState(null,'',location.pathname)}catch(e){}UI.screen='list';UI.scorer=false;G=null;UI.modal=null;render();window.scrollTo(0,0);poll(true);break;
   case 'tab':UI.tab=v;render();break;
   case 'view':UI.view=v;UI.viewSet=true;render();break;
   case 'stat':UI.stat=v;render();break;
@@ -2094,6 +2099,17 @@ document.addEventListener('click',function(e){
   case 'run':var to=t.getAttribute('data-to');push({t:'r',from:+t.getAttribute('data-from'),to:to==='H'||to==='O'?to:+to,why:t.getAttribute('data-why')});break;
   case 'bk':push({t:'bk'});break;
   case 'undo':if(g&&g.events.length){g.events.pop();g.keep=Math.min(g.keep==null?0:g.keep,g.events.length);UI.pend=null;UI.zp=false;UI.ty=null;UI.zt=null;UI.sp=null;commitLocal()}break;
+  case 'pa-edit':{UI.modal='paedit';UI.md={ei:+v};render();break}
+  case 'pae-r':{UI.md=UI.md||{};UI.md.r=v;if(!RES[v].dir)UI.md.pos=null;else if(UI.md.pos==null)UI.md.pos=6;render();break}
+  case 'pae-pos':{UI.md=UI.md||{};UI.md.pos=+v;render();break}
+  case 'pae-save':{var mdp=UI.md||{},evp=g.events[mdp.ei];if(!evp){UI.modal=null;render();break}
+   S=memoReplay(g);var pit2=null;S.halves.forEach(function(hf){hf.items.forEach(function(it){if(it.k==='pa'&&it.ei===mdp.ei)pit2=it})});
+   var nr=mdp.r||(pit2&&pit2.r),np=RES[nr]&&RES[nr].dir?(mdp.pos!=null?mdp.pos:(pit2&&pit2.pos)||6):undefined;
+   if(pit2&&nr===pit2.r&&(np===pit2.pos||np==null)){UI.modal=null;render();break}
+   var nev={};for(var kk in evp)nev[kk]=evp[kk];
+   if(evp.t==='pa'){nev.r=nr;if(np==null)delete nev.pos;else nev.pos=np}
+   else{nev={t:'pa',r:nr};if(np!=null)nev.pos=np;['at','ty','z','zp','v'].forEach(function(k2){if(evp[k2]!=null)nev[k2]=evp[k2]})}
+   g.events[mdp.ei]=nev;g.keep=Math.min(g.keep==null?0:g.keep,mdp.ei);MEMO.S=null;MEMO.id=null;UI.modal=null;UI.pend=null;commitLocal();toast('打席を修正しました');break}
   case 'ptadd-own':{var inp=document.getElementById('pt-own'),nm=ptClean(inp&&inp.value);if(!nm){toast('球種名を入れてください');break}var cc='x_'+nm;ptEnsure(cc);for(var si=0;si<PT_STD.length;si++)if(PT[PT_STD[si]].n===nm||PT[PT_STD[si]].s===nm){cc=PT_STD[si];break}S=memoReplay(g);UI.modal=null;UI.ty=cc;push({t:'ptx',side:1-S.half,c:cc});break}
   case 'pt-own':{var pv0=String(v).split('|'),inp2=t.parentNode.querySelector('input'),nm2=ptClean(inp2&&inp2.value);if(!nm2)break;var c2='x_'+nm2;for(var sj=0;sj<PT_STD.length;sj++)if(PT[PT_STD[sj]].n===nm2||PT[PT_STD[sj]].s===nm2){c2=PT_STD[sj];break}ptEnsure(c2);
    if(pv0[0]==='r-pt'){rosterAct('r-pt-add',pv0[1]+'|'+c2,t)}
