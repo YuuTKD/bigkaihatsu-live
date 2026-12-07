@@ -755,7 +755,7 @@ function curBatter(S){var bs=S.half,sd=S.side[bs];var row=sd.rows[sd.cur[S.bat[b
 function tabLive(g,S){
  var html='';
  if(S.final){html+='<div class="banner"><span class="big out">試合終了</span></div><div class="sub">'+esc(tname(g,0))+' '+sum(S.line[0])+' - '+sum(S.line[1])+' '+esc(tname(g,1))+'</div>'}
- else if(S.paPitches.length){var lp=S.paPitches[S.paPitches.length-1];html+='<div class="banner"><span class="badge" style="background:'+PK[lp.k].c+'">'+S.paPitches.length+'</span><span class="big">'+PK[lp.k].t+'</span></div>'+(g.det&&lp.ty&&PT[lp.ty]?'<div class="sub" style="margin-top:-4px">'+esc(PT[lp.ty].n)+'</div>':'')}
+ else if(S.paPitches.length){var lp=S.paPitches[S.paPitches.length-1];html+='<div class="banner"><span class="badge" style="background:'+PK[lp.k].c+'">'+S.paPitches.length+'</span><span class="big">'+PK[lp.k].t+'</span></div>'+(g.det&&((lp.ty&&PT[lp.ty])||lp.v)?'<div class="sub" style="margin-top:-4px">'+(lp.ty&&PT[lp.ty]?esc(PT[lp.ty].n):'')+(lp.v?'　<b style="color:#e3b318;font-family:var(--f-num);font-size:1.25em">'+lp.v+'</b> km/h':'')+'</div>':'')}
  else if(S.last){html+='<div class="banner"><span class="badge '+S.last.cls+'">'+(S.last.pitches.length||'')+'</span><span class="big'+(S.last.cls==='out'||S.last.cls==='so'?' out':'')+'">'+esc(S.last.label)+(S.last.runs?'　'+S.last.runs+'点':'')+'</span></div>'}
  else html+='<div class="banner"><span class="big out">プレイボール前</span></div>';
  var cb=curBatter(S);
