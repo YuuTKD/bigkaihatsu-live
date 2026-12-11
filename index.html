@@ -349,7 +349,7 @@ details{margin-top:12px}
 summary{cursor:pointer;color:var(--gold);font-size:14px}
 @media (max-width:380px){.lrow{grid-template-columns:20px minmax(0,1fr) 46px 58px 54px}.side button{min-height:84px}.stage{grid-template-columns:62px minmax(0,1fr) 62px}}
 /* iPad / PC: full-width layout and bigger touch targets (phones unchanged) */
-.colR{display:contents}
+.colR,.colM{display:contents}
 @media (min-width:768px){
 .wrap{max-width:900px}
 .sheet-in{max-width:900px}
@@ -388,16 +388,41 @@ summary{cursor:pointer;color:var(--gold);font-size:14px}
 .bgrid.c9{grid-template-columns:repeat(9,1fr)}
 .sheet-in>.grp:first-of-type{margin-top:0}
 }
-@media (min-width:1180px){
-.sheet-in{grid-template-columns:minmax(340px,.75fr) minmax(0,1.5fr) minmax(300px,.85fr)}
+@media (min-width:1024px){
+.sheet-in{grid-template-columns:minmax(270px,.7fr) minmax(0,1.5fr) minmax(280px,.85fr)}
 .sf-sc span{white-space:nowrap}
-.sheet-in>.sf-head{grid-row:1/span 2;position:static}
-.sheet-in>.colR{display:block;grid-column:3;grid-row:1/span 3}
+.sheet-in{grid-template-rows:auto 1fr}
+.sheet-in>.sf-head{grid-row:1;position:static}
+.sheet-in>.colM{display:block;grid-column:2;grid-row:1/span 2}
+.sheet-in>.colR{display:block;grid-column:3;grid-row:1/span 2}
 .sheet-in>.colR>.grp:first-child{margin-top:0}
-.sheet-in>.grp.oth{grid-column:1;grid-row:3;margin-top:14px}
+.sheet-in>.grp.oth{grid-column:1;grid-row:2;margin-top:8px;align-self:start}
 .sheet-in>.sf-last{margin-top:0}
 .colR .runner .key{min-height:clamp(48px,6.5vh,68px);font-size:16px}
 .grp.oth .key{min-height:clamp(52px,7vh,72px);font-size:16px}
+}
+/* 横画面は1画面に収める（スクロールなし）。高さに合わせてボタンを縮める */
+@media (min-width:1024px) and (min-height:560px){
+.wrap:has(.sheet){padding-top:0;padding-bottom:0}
+.sheet{padding-bottom:0}.sheet,.sheet-in{min-height:100vh;min-height:100dvh}
+.sheet-in{padding-top:8px;padding-bottom:8px;column-gap:20px;box-sizing:border-box}
+.sheet-in .hint{display:none}
+.sheet-in .grp{margin-top:6px}.grp h5{margin:0 0 3px;font-size:12px}
+.sheet-in .key{min-height:clamp(34px,5.4vh,64px);font-size:clamp(14px,2vh,18px);padding:0 4px}
+.sheet-in .key.big{min-height:clamp(40px,6.6vh,76px)}
+.sheet-in .bgrid{gap:clamp(4px,.8vh,8px)}
+.sheet-in .bgrid.ptg .key{min-height:clamp(34px,5vh,56px)}
+.spd{margin:4px 0 0}.spd .sb{padding:clamp(4px,1vh,10px) 0}
+.pzrow{margin-top:4px}.pz{max-height:34vh;width:auto;max-width:100%;margin:0 auto}
+.pzbtns{gap:clamp(4px,.8vh,8px)}
+.zpick .zgrid button{min-height:clamp(28px,4.4vh,44px)}
+.sheet-in>.colR .grp{margin-top:0}
+.colR .runner{margin-top:4px}
+.sheet-in .runner{padding:4px 0;gap:3px}.sheet-in .runner b{font-size:13px}
+.colR .runner .key,.grp.oth .key{min-height:clamp(32px,4.6vh,54px);font-size:clamp(13px,1.8vh,16px)}
+.sf-sc b{font-size:clamp(30px,5.4vh,46px)}
+.sfb{width:clamp(120px,19vh,190px)}.sf-board{grid-template-columns:minmax(0,1fr) auto}
+.sf-last .key{min-height:clamp(30px,4.6vh,46px)}
 }
 @media (prefers-reduced-motion:no-preference){.pulse{animation:pulse 1.6s ease-in-out infinite}@keyframes pulse{50%{opacity:.35}}}
 
@@ -992,17 +1017,17 @@ function scorerSheet(g,S){
   +'<div class="sf-r">'+sfBases(g,S)+'</div></div>';
  if(!S.final&&row)html+='<div class="sf-bat"><span class="sf-no">'+(cb.slot+1)+'番</span><b>'+esc(row.anon?esc(tname(g,cb.side)):row.name)+'</b>'+(row.no?'<span class="mute">#'+esc(row.no)+'</span>':'')+(row.pas.length?'<span class="sf-pas">'+row.pas.map(function(p){return '<i class="'+(p.cls==='hit'?'hitc':'')+'">'+esc(p.label)+'</i>'}).join('')+'</span>':'')+'</div>';
  if(!S.final&&S.paPitches.length)html+='<div class="sf-seq">'+S.paPitches.map(function(p,i){return '<i style="border-color:'+PK[p.k].c+'">'+(i+1)+' '+esc(ptS(p.ty)||'—')+(p.v?' '+p.v:'')+'<b style="color:'+PK[p.k].c+'">'+PK[p.k].t.charAt(0)+'</b></i>'}).join('')+'</div>';
- html+='</div>';
+ html+='</div><div class="colM">';
  if(!(g.events||[]).length&&!S.final)html+='<div class="row" style="margin-top:8px"><button class="btn gold" data-act="modal" data-v="jump" style="width:100%">途中の回から始める（飛ばした分は点数だけ）</button></div>';
  if(S.last&&!S.final)html+='<div class="sf-last"><span>直前：<b class="'+(S.last.cls==='hit'?'hitc':'')+'">'+esc((S.last.anon?(S.last.slot+1)+'番':lastName(S.last.name))+' '+S.last.label)+(S.last.runs?' '+S.last.runs+'点':'')+'</b></span><button class="key" data-act="undo">1つ戻す</button></div>';
  if(S.final){
   html+='<div class="row"><button class="btn" data-act="undo">試合終了を取り消す</button></div>';
-  return html+'</div></div>';
+  return html+'</div></div></div>';
  }
  if(UI.pend){
   html+='<div class="grp"><h5>'+RES[UI.pend].btn+'　打球方向を選択</h5>'+dirBtns(UI.pend,null,'dir');
   html+='<div class="row" style="margin-top:8px"><button class="btn" data-act="cancel">キャンセル</button></div></div>';
-  return html+'</div></div>';
+  return html+'</div></div></div>';
  }
  if(UI.zp&&S.last&&!zEach()){
   html+='<div class="grp zpick"><h5>直前の打席の最後の球　コース（捕手から見て）</h5><div class="zgrid">';
@@ -1017,7 +1042,7 @@ function scorerSheet(g,S){
   +[['B','b','ボール'],['S','s','見逃し'],['K','s','空振り'],['F','','ファウル']].map(function(x){return '<button class="key big '+x[1]+'" data-act="pitch" data-v="'+x[0]+'">'+x[2]+'</button>'}).join('')+(zEach()?'</div></div>':'</div>')
   +'<div style="text-align:right"><button class="linkbtn" data-act="zmode" style="padding:6px 0">コース入力：'+(zEach()?'毎球（タップ）':'打席の最後だけ')+' ⇄</button></div>'
 +'';
- html+='</div><div class="colR"><div class="grp"><h5>打席結果</h5><div class="bgrid">'+RES_ORDER.map(function(r){var R=RES[r],why=resBlock(S,r)||((R.dir||r==='KR')&&false?'':'');return '<button class="key '+(R.cls==='hit'?'x':R.cls==='out'?'o':R.cls==='so'?'s':R.cls==='bb'?'b':'')+'" data-act="res" data-v="'+r+'"'+(why?' disabled title="'+why+'のため選べません"':'')+'>'+R.btn+'</button>'}).join('')+'</div><p class="hint" style="margin-top:6px">今の状況（アウト・ランナー・カウント）でありえないプレーは押せなくなっています。球種を選ばなければ、直前の球と同じ球種（打席の1球目は直球）で入ります。</p></div>';
+ html+='</div></div><div class="colR"><div class="grp"><h5>打席結果</h5><div class="bgrid">'+RES_ORDER.map(function(r){var R=RES[r],why=resBlock(S,r)||((R.dir||r==='KR')&&false?'':'');return '<button class="key '+(R.cls==='hit'?'x':R.cls==='out'?'o':R.cls==='so'?'s':R.cls==='bb'?'b':'')+'" data-act="res" data-v="'+r+'"'+(why?' disabled title="'+why+'のため選べません"':'')+'>'+R.btn+'</button>'}).join('')+'</div><p class="hint" style="margin-top:6px">今の状況（アウト・ランナー・カウント）でありえないプレーは押せなくなっています。球種を選ばなければ、直前の球と同じ球種（打席の1球目は直球）で入ります。</p></div>';
  var any=false,rh='<div class="grp"><h5>ランナー</h5>';
  for(var i=2;i>=0;i--){var rn=S.bases[i];if(!rn)continue;any=true;
   var nm=S.side[rn.side].rows[rn.row].name,nxt=i+1,blocked=i<2&&!!S.bases[nxt];
