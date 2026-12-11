@@ -375,8 +375,6 @@ summary{cursor:pointer;color:var(--gold);font-size:14px}
 .wrap:has(.stage)>.banner,.wrap:has(.stage)>.sub,.wrap:has(.stage)>.bso,.wrap:has(.stage)>.cards{grid-column:2}
 .wrap:has(.stage) .center svg{max-height:min(72vh,820px)}
 .wrap:has(.stage) .side button{min-height:150px}
-.wrap:has(.stage) .cards{grid-template-columns:1fr}
-.wrap:has(.stage) .card+.card{border-left:0;border-top:1px solid var(--line);padding-left:0}
 .ls td{height:clamp(46px,6vh,64px)}
 .sheet-in{max-width:none;padding-left:0;padding-right:0;display:grid;grid-template-columns:minmax(360px,.8fr) minmax(0,1.5fr);column-gap:32px;align-items:start}
 .sheet-in>.sf-head{grid-column:1;grid-row:1/span 40;position:sticky;top:env(safe-area-inset-top,0px)}
@@ -423,6 +421,21 @@ summary{cursor:pointer;color:var(--gold);font-size:14px}
 .sf-sc b{font-size:clamp(30px,5.4vh,46px)}
 .sfb{width:clamp(120px,19vh,190px)}.sf-board{grid-template-columns:minmax(0,1fr) auto}
 .sf-last .key{min-height:clamp(30px,4.6vh,46px)}
+/* 速報画面も1画面に収める */
+.wrap:has(.stage){padding-top:0;padding-bottom:10px;align-content:start}
+.ls th:first-child,.ls td:first-child{white-space:nowrap;min-width:64px}
+.wrap:has(.stage) .top{padding-block:6px 4px}
+.wrap:has(.stage) .tabs button{padding:clamp(8px,1.6vh,13px) 0;font-size:clamp(15px,2.1vh,17px)}
+.wrap:has(.stage) .upd{padding-top:2px}
+.wrap:has(.stage) .ls th{font-size:clamp(13px,2vh,19px)}
+.wrap:has(.stage) .ls td{height:clamp(32px,4.8vh,54px);font-size:clamp(18px,3vh,25px)}
+.wrap:has(.stage) .center svg{max-height:min(46vh,600px)}
+.wrap:has(.stage) .side button{min-height:clamp(64px,11vh,120px)}
+.wrap:has(.stage) .banner{padding:5px 0;min-height:clamp(34px,5vh,50px)}
+.wrap:has(.stage) .sub{padding:4px 0;font-size:clamp(14px,1.9vh,16px)}
+.wrap:has(.stage) .card{padding:6px 0 2px}.wrap:has(.stage) .card .nm b{font-size:clamp(18px,2.8vh,24px)}
+.wrap:has(.stage) .sgrid{margin-top:4px}.wrap:has(.stage) .sgrid>*{padding:clamp(3px,.7vh,6px) 0;font-size:clamp(13px,1.8vh,16px)}.wrap:has(.stage) .sgrid .v{font-size:clamp(16px,2.4vh,21px)}
+.wrap:has(.stage) .bso{font-size:clamp(18px,2.8vh,26px);padding:2px 0}
 }
 @media (prefers-reduced-motion:no-preference){.pulse{animation:pulse 1.6s ease-in-out infinite}@keyframes pulse{50%{opacity:.35}}}
 
