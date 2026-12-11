@@ -348,6 +348,57 @@ input.secret{-webkit-text-security:disc;text-security:disc}
 details{margin-top:12px}
 summary{cursor:pointer;color:var(--gold);font-size:14px}
 @media (max-width:380px){.lrow{grid-template-columns:20px minmax(0,1fr) 46px 58px 54px}.side button{min-height:84px}.stage{grid-template-columns:62px minmax(0,1fr) 62px}}
+/* iPad / PC: full-width layout and bigger touch targets (phones unchanged) */
+.colR{display:contents}
+@media (min-width:768px){
+.wrap{max-width:900px}
+.sheet-in{max-width:900px}
+.ttl b{font-size:22px}.ttl small{font-size:14px}
+.ls th{font-size:20px}.ls td{height:46px;font-size:25px}.ls td.tm{font-size:21px;width:48px;min-width:48px}
+.bso{font-size:26px;gap:44px}.dot{width:18px;height:18px}
+.stage{grid-template-columns:104px minmax(0,1fr) 104px}
+.side button{min-height:112px;font-size:14px}.side button svg{width:40px;height:40px}
+.center svg{max-height:460px}
+.card .nm b{font-size:24px}.sgrid .v{font-size:21px}
+.key{min-height:62px;font-size:17px}
+.bgrid{gap:8px}.grp h5{font-size:13px}
+.sf-sc b{font-size:40px}.sf-sc span{font-size:17px;white-space:nowrap}.sf-inn{font-size:18px}.sf-bso{font-size:18px}
+.sf-last{font-size:16px}.sf-last .key{min-height:46px}
+.btn{min-height:54px}
+.dlg{max-width:620px}
+}
+@media (min-width:1024px){
+.wrap:has(.stage),.wrap:has(.sheet){max-width:none;padding-left:max(28px,env(safe-area-inset-left,0px));padding-right:max(28px,env(safe-area-inset-right,0px))}
+.wrap:has(.stage){display:grid;grid-template-columns:minmax(0,1.35fr) minmax(380px,1fr);column-gap:32px;align-items:start;grid-auto-flow:row dense}
+.wrap:has(.stage)>.top,.wrap:has(.stage)>.tabs,.wrap:has(.stage)>.upd,.wrap:has(.stage)>.ls-wrap,.wrap:has(.stage)>.nextbox,.wrap:has(.stage)>.foot{grid-column:1/-1}
+.wrap:has(.stage)>.stage{grid-column:1;grid-row:span 4;border:1px solid var(--line);border-radius:6px;overflow:hidden}
+.wrap:has(.stage)>.banner,.wrap:has(.stage)>.sub,.wrap:has(.stage)>.bso,.wrap:has(.stage)>.cards{grid-column:2}
+.wrap:has(.stage) .center svg{max-height:min(72vh,820px)}
+.wrap:has(.stage) .side button{min-height:150px}
+.wrap:has(.stage) .cards{grid-template-columns:1fr}
+.wrap:has(.stage) .card+.card{border-left:0;border-top:1px solid var(--line);padding-left:0}
+.ls td{height:clamp(46px,6vh,64px)}
+.sheet-in{max-width:none;padding-left:0;padding-right:0;display:grid;grid-template-columns:minmax(360px,.8fr) minmax(0,1.5fr);column-gap:32px;align-items:start}
+.sheet-in>.sf-head{grid-column:1;grid-row:1/span 40;position:sticky;top:env(safe-area-inset-top,0px)}
+.sheet-in>*:not(.sf-head){grid-column:2}
+.sf-sc b{font-size:46px}.sf-bat{font-size:20px}
+.sfb{width:190px}.sf-board{grid-template-columns:minmax(0,1fr) 190px}
+.key{min-height:clamp(60px,8.5vh,92px);font-size:18px}
+.bgrid{gap:10px}
+.bgrid.c9{grid-template-columns:repeat(9,1fr)}
+.sheet-in>.grp:first-of-type{margin-top:0}
+}
+@media (min-width:1180px){
+.sheet-in{grid-template-columns:minmax(340px,.75fr) minmax(0,1.5fr) minmax(300px,.85fr)}
+.sf-sc span{white-space:nowrap}
+.sheet-in>.sf-head{grid-row:1/span 2;position:static}
+.sheet-in>.colR{display:block;grid-column:3;grid-row:1/span 3}
+.sheet-in>.colR>.grp:first-child{margin-top:0}
+.sheet-in>.grp.oth{grid-column:1;grid-row:3;margin-top:14px}
+.sheet-in>.sf-last{margin-top:0}
+.colR .runner .key{min-height:clamp(48px,6.5vh,68px);font-size:16px}
+.grp.oth .key{min-height:clamp(52px,7vh,72px);font-size:16px}
+}
 @media (prefers-reduced-motion:no-preference){.pulse{animation:pulse 1.6s ease-in-out infinite}@keyframes pulse{50%{opacity:.35}}}
 
 /* 社会人版：操作の反応（タップの遅延をなくす・押した感触） */
@@ -966,7 +1017,7 @@ function scorerSheet(g,S){
   +[['B','b','ボール'],['S','s','見逃し'],['K','s','空振り'],['F','','ファウル']].map(function(x){return '<button class="key big '+x[1]+'" data-act="pitch" data-v="'+x[0]+'">'+x[2]+'</button>'}).join('')+(zEach()?'</div></div>':'</div>')
   +'<div style="text-align:right"><button class="linkbtn" data-act="zmode" style="padding:6px 0">コース入力：'+(zEach()?'毎球（タップ）':'打席の最後だけ')+' ⇄</button></div>'
 +'';
- html+='</div><div class="grp"><h5>打席結果</h5><div class="bgrid">'+RES_ORDER.map(function(r){var R=RES[r],why=resBlock(S,r)||((R.dir||r==='KR')&&false?'':'');return '<button class="key '+(R.cls==='hit'?'x':R.cls==='out'?'o':R.cls==='so'?'s':R.cls==='bb'?'b':'')+'" data-act="res" data-v="'+r+'"'+(why?' disabled title="'+why+'のため選べません"':'')+'>'+R.btn+'</button>'}).join('')+'</div><p class="hint" style="margin-top:6px">今の状況（アウト・ランナー・カウント）でありえないプレーは押せなくなっています。球種を選ばなければ、直前の球と同じ球種（打席の1球目は直球）で入ります。</p></div>';
+ html+='</div><div class="colR"><div class="grp"><h5>打席結果</h5><div class="bgrid">'+RES_ORDER.map(function(r){var R=RES[r],why=resBlock(S,r)||((R.dir||r==='KR')&&false?'':'');return '<button class="key '+(R.cls==='hit'?'x':R.cls==='out'?'o':R.cls==='so'?'s':R.cls==='bb'?'b':'')+'" data-act="res" data-v="'+r+'"'+(why?' disabled title="'+why+'のため選べません"':'')+'>'+R.btn+'</button>'}).join('')+'</div><p class="hint" style="margin-top:6px">今の状況（アウト・ランナー・カウント）でありえないプレーは押せなくなっています。球種を選ばなければ、直前の球と同じ球種（打席の1球目は直球）で入ります。</p></div>';
  var any=false,rh='<div class="grp"><h5>ランナー</h5>';
  for(var i=2;i>=0;i--){var rn=S.bases[i];if(!rn)continue;any=true;
   var nm=S.side[rn.side].rows[rn.row].name,nxt=i+1,blocked=i<2&&!!S.bases[nxt];
@@ -977,7 +1028,7 @@ function scorerSheet(g,S){
    +'<button class="key o" data-act="run" data-from="'+i+'" data-to="O" data-why="PO">牽制死</button>'
    +'<button class="key o" data-act="run" data-from="'+i+'" data-to="O" data-why="OUT">アウト</button></div></div>'}
  if(any)html+=rh+'<div class="bgrid" style="margin-top:8px"><button class="key" style="grid-column:span 2" data-act="bk">ボーク（全員進塁）</button></div><p class="hint" style="margin-top:6px">先の塁から順に動かしてください（三塁→二塁→一塁）。</p></div>';
- html+='<div class="grp"><h5>その他</h5><div class="bgrid"><button class="key" data-act="undo"'+((g.events||[]).length?'':' disabled')+'>1つ戻す</button><button class="key" data-act="modal" data-v="pc">投手交代</button><button class="key" data-act="modal" data-v="sub">選手交代</button><button class="key o" data-act="modal" data-v="end">試合終了</button><button class="key" style="grid-column:span 4" data-act="modal" data-v="nice">ナイスプレーを記録（守備のいいプレー）</button><button class="key" style="grid-column:span 4" data-act="edit">スタメン（オーダー）を変更</button>'+((g.events||[]).length?'':'<button class="key" style="grid-column:span 4" data-act="modal" data-v="jump">途中から始める（飛ばした分は点数だけ）</button>')+'<button class="key" style="grid-column:span 4" data-act="modal" data-v="adj">個人成績を追加（飛ばした回の分など）</button>'+'</div></div>';
+ html+='</div><div class="grp oth"><h5>その他</h5><div class="bgrid"><button class="key" data-act="undo"'+((g.events||[]).length?'':' disabled')+'>1つ戻す</button><button class="key" data-act="modal" data-v="pc">投手交代</button><button class="key" data-act="modal" data-v="sub">選手交代</button><button class="key o" data-act="modal" data-v="end">試合終了</button><button class="key" style="grid-column:span 4" data-act="modal" data-v="nice">ナイスプレーを記録（守備のいいプレー）</button><button class="key" style="grid-column:span 4" data-act="edit">スタメン（オーダー）を変更</button>'+((g.events||[]).length?'':'<button class="key" style="grid-column:span 4" data-act="modal" data-v="jump">途中から始める（飛ばした分は点数だけ）</button>')+'<button class="key" style="grid-column:span 4" data-act="modal" data-v="adj">個人成績を追加（飛ばした回の分など）</button>'+'</div></div>';
  return html+'</div></div>';
 }
 
